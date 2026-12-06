@@ -128,6 +128,7 @@ const Footer = () => {
           <nav aria-label={tL("Informations légales", "Legal information", "Información legal")} className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
             {[
               { to: lp("/a-propos"), label: tL("À propos", "About us", "Quiénes somos") },
+              { to: lp("/solution-agences"), label: tL("Vous êtes une agence ?", "For agencies", "Para agencias") },
               { to: lp("/mentions-legales"), label: tL("Mentions légales", "Legal notice", "Aviso legal") },
               { to: lp("/confidentialite"), label: tL("Confidentialité", "Privacy", "Privacidad") },
             ].map(({ to, label }) => (

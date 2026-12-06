@@ -100,6 +100,7 @@ const STATIC_PAGES = [
   { loc: '/demande',   priority: '0.6', changefreq: 'monthly' },
   { loc: '/contact',   priority: '0.5', changefreq: 'monthly' },
   { loc: '/a-propos',  priority: '0.5', changefreq: 'monthly' },
+  { loc: '/solution-agences', priority: '0.4', changefreq: 'monthly' },
   { loc: '/confidentialite', priority: '0.2', changefreq: 'yearly' },
 ];
 
@@ -294,6 +295,7 @@ ${link('Catálogo (ES)', '/es/catalogue')}
 ${link('Describe your search (FR)', '/demande')}
 ${link('Describe your search (EN)', '/en/demande')}
 ${link('Describa su búsqueda (ES)', '/es/demande')}
+${link('Management software offered to other real estate agencies (FR)', '/solution-agences')}
 
 ## Sale, long-term rental and sublet pages (FR)
 

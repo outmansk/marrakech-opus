@@ -14,6 +14,7 @@ const pages: PublicPages = {
   PropertyRequest: lazy(() => import("./pages/PropertyRequest")),
   ServiceLanding: lazy(() => import("./pages/ServiceLanding")),
   About: lazy(() => import("./pages/About")),
+  AgencySolution: lazy(() => import("./pages/AgencySolution")),
   LegalNotice: lazy(() => import("./pages/LegalNotice")),
   Privacy: lazy(() => import("./pages/Privacy")),
   NotFound: lazy(() => import("./pages/NotFound")),

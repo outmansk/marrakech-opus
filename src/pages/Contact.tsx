@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { MapPin, Phone, Mail, Send, CheckCircle2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Header from "@/components/Header";
@@ -27,6 +27,19 @@ const Contact = () => {
     phone: "",
     message: "",
   });
+
+  // « ?sujet=solution-agences » (page Solution pour agences) : message prérempli, posé après
+  // l’hydratation pour garder le HTML pré-rendu identique.
+  const { search } = useLocation();
+  const agencyMessage = tL(
+    "Bonjour, je dirige une agence immobilière et je souhaite une démonstration de votre système de gestion (biens, clients, contrats, bons de visite).",
+    "Hello, I run a real estate agency and would like a demo of your management system (properties, clients, contracts, viewing vouchers).",
+    "Hola, dirijo una inmobiliaria y me gustaría una demostración de su sistema de gestión (inmuebles, clientes, contratos, bonos de visita).",
+  );
+  useEffect(() => {
+    if (new URLSearchParams(search).get("sujet") !== "solution-agences") return;
+    setFormData((prev) => (prev.message ? prev : { ...prev, message: agencyMessage }));
+  }, [search, agencyMessage]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData((prev) => ({
