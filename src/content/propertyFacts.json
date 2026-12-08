@@ -10,5 +10,6 @@
   "5ae8e008-1dc3-4e27-8e5f-d056dfd0daca": { "zone": "golf", "caution_mois": 2 },
   "eefff164-83fb-4b36-bc24-ab8c483748e5": { "caution_mois": 1 },
   "f78d0933-aed7-424d-988c-bf2e7d97d743": { "caution_mois": 2 },
-  "50a5308f-f7b8-4166-a6c8-ac2457b381c9": { "caution_mois": 1 }
+  "50a5308f-f7b8-4166-a6c8-ac2457b381c9": { "caution_mois": 1 },
+  "c2dbfe69-f571-49bc-b32a-ad24bb3a7f93": { "zone": "golf" }
 }
