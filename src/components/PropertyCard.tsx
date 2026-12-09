@@ -6,10 +6,11 @@ import { useLocalizedText } from "@/hooks/useLocalizedText";
 import { useLocalePath } from "@/hooks/useLocalePath";
 import { formatPrice } from "@/lib/propertyDetail";
 import { propertyPath } from "@/lib/propertyUrl";
-import { propertyText, typeName } from "@/lib/propertyI18n";
+import { propertyText, serviceName, typeName } from "@/lib/propertyI18n";
 import { zoneLabel } from "@/content/zones";
 import FurnishedBadge from "@/components/FurnishedBadge";
 import { getServices, isSoldOnly, isUnavailable } from "@/lib/propertyServices";
+import { priceForService, resolveListingPrice, selectedService } from "@/lib/listingDisplay";
 import { dealLine } from "@/lib/propertyDeals";
 
 interface PropertyCardProps {
@@ -18,38 +19,20 @@ interface PropertyCardProps {
   activeType?: string;
 }
 
-type PriceKind = "vente" | "location-longue-duree" | "location-courte-duree";
-
-
-const priceFor = (property: Bien, kind: PriceKind) =>
-  kind === "vente" ? property.prix_vente : kind === "location-longue-duree" ? property.prix_location_longue : property.prix_location_courte;
-
-const resolvePrice = (property: Bien, activeType?: string): { kind: PriceKind; amount: number | null } => {
-  // Règle de l'agence : un bien à louer ET à vendre affiche d'abord le loyer, le prix de vente en dessous.
-  const kinds: PriceKind[] = ["location-longue-duree", "location-courte-duree", "vente"];
-  // Sublet filter or page: the monthly rent, never the sale price of a home also for sale.
-  if (activeType === "sous-location") return { kind: "location-longue-duree", amount: property.prix_location_longue || property.prix || null };
-  const active = kinds.find((kind) => kind === activeType);
-  if (active && priceFor(property, active)) return { kind: active, amount: priceFor(property, active) };
-  const priced = kinds.find((kind) => priceFor(property, kind));
-  if (priced) return { kind: priced, amount: priceFor(property, priced) };
-
-  // No dedicated price: fall back to the listing's service and the legacy price.
-  const services = getServices(property);
-  const rents = services.includes("location-longue-duree") || services.includes("sous-location");
-  const kind = active ?? (services.includes("vente") ? "vente" : rents ? "location-longue-duree" : services.includes("location-courte-duree") ? "location-courte-duree" : "vente");
-  return { kind, amount: property.prix || null };
-};
-
 const PropertyCard = ({ property, activeType }: PropertyCardProps) => {
   const tL = useLocalizedText();
   const { lang, lp } = useLocalePath();
   const titre = propertyText(property, lang).titre;
 
   const devise = property.devise || 'MAD';
-  const { kind, amount } = resolvePrice(property, activeType);
+  const { kind, amount } = resolveListingPrice(property, activeType);
   const isSale = kind === "vente";
-  const isSublet = !isSale && getServices(property).includes("sous-location");
+  const isSublet = kind === "sous-location";
+  const hasSublet = getServices(property).includes("sous-location");
+  const contextualService = selectedService(property, activeType)
+    ?? (getServices(property).length === 1 ? kind : null);
+  const alsoSublet = !isSublet && hasSublet && (!activeType || activeType === "all")
+    ? priceForService(property, "sous-location") : null;
 
   // Bien à louer ET à vendre (sans filtre de service) : le loyer d'abord, le prix de vente en dessous.
   const alsoSale = (!activeType || activeType === "all") && !isSale && getServices(property).includes("vente") && property.prix_vente ? property.prix_vente : null;
@@ -57,27 +40,36 @@ const PropertyCard = ({ property, activeType }: PropertyCardProps) => {
     ? tL("À louer · À vendre", "For rent · For sale", "En alquiler · En venta")
     : isSale
     ? tL("À vendre", "For sale", "En venta")
+    : isSublet
+    ? serviceName(kind, lang)
     : kind === "location-longue-duree"
       ? tL("Location longue durée", "Long-term rent", "Alquiler de larga duración")
       : tL("Séjour", "Stay", "Estancia");
   const priceLabel = isSale
     ? tL("Prix de vente", "Sale price", "Precio de venta")
+    : isSublet
+      ? tL("Loyer de sous-location", "Monthly sublet rent", "Alquiler mensual de subarriendo")
     : kind === "location-longue-duree"
-      ? tL("Loyer mensuel", "Monthly rent", "Alquiler mensual")
+      ? (hasSublet && priceForService(property, "sous-location") !== amount
+        ? (property.reference?.trim().toUpperCase() === "DP-26-SALMA"
+          ? tL("Loyer familial", "Family rental", "Alquiler familiar")
+          : tL("Loyer longue durée", "Long-term rent", "Alquiler de larga duración"))
+        : tL("Loyer mensuel", "Monthly rent", "Alquiler mensual"))
       : tL("Prix par nuit", "Price per night", "Precio por noche");
-  const priceSuffix = kind === "location-longue-duree" ? tL("/ mois", "/ month", "/ mes") : kind === "location-courte-duree" ? tL("/ nuit", "/ night", "/ noche") : null;
+  const priceSuffix = kind === "location-longue-duree" || isSublet ? tL("/ mois", "/ month", "/ mes") : kind === "location-courte-duree" ? tL("/ nuit", "/ night", "/ noche") : null;
 
   const image = property.photo_principale || property.photos?.[0] || "/placeholder.svg";
   // Règle de l'agence : la carte montre toujours la surface du terrain, sinon la surface habitable.
   const surface = property.surface_terrain || property.surface_habitable;
   const surfaceLabel = property.surface_terrain ? tL("Terrain", "Plot", "Parcela") : tL("Surface", "Area", "Superficie");
   const typeLabel = property.type ? typeName(property.type, lang) : null;
-  const href = lp(propertyPath(property));
+  const href = lp(propertyPath(property)) + (contextualService && getServices(property).length > 1 ? `?intention=${contextualService}` : "");
+  const serviceContext = contextualService ? ` · ${serviceName(contextualService, lang)}` : "";
   const viewLabel = tL("Voir le bien", "View property", "Ver la propiedad");
   const whatsappUrl = `https://wa.me/212605387041?text=${encodeURIComponent(tL(
-    `Bonjour, je suis intéressé(e) par le bien : ${property.titre}${property.reference ? ` (Réf. ${property.reference})` : ""}`,
-    `Hello, I am interested in this property: ${titre}${property.reference ? ` (Ref. ${property.reference})` : ""}`,
-    `Hola, me interesa este inmueble: ${titre}${property.reference ? ` (Ref. ${property.reference})` : ""}`,
+    `Bonjour, je suis intéressé(e) par le bien : ${property.titre}${property.reference ? ` (Réf. ${property.reference})` : ""}${serviceContext}`,
+    `Hello, I am interested in this property: ${titre}${property.reference ? ` (Ref. ${property.reference})` : ""}${serviceContext}`,
+    `Hola, me interesa este inmueble: ${titre}${property.reference ? ` (Ref. ${property.reference})` : ""}${serviceContext}`,
   ))}`;
 
   const specs = [
@@ -108,7 +100,7 @@ const PropertyCard = ({ property, activeType }: PropertyCardProps) => {
               {typeLabel && <span className="text-[#a4573e]">{typeLabel}</span>}
               <span className="flex items-center gap-[5px] text-[#655f56]"><MapPin size={14} strokeWidth={1.6} className="flex-none" aria-hidden="true" />{zoneLabel(property, lang)}</span>
             </p>
-            <FurnishedBadge property={property} />
+            <FurnishedBadge property={property} showDeposit={!isSale && !isSublet} />
             <h3 className="m-0 text-[clamp(25px,7.4cqi,29px)] font-medium leading-[1.12] tracking-[-0.005em] [text-wrap:pretty]">
               <Link to={href} className="text-[#211f1b] transition-colors duration-200 hover:text-[#a4573e]">{titre}</Link>
             </h3>
@@ -117,7 +109,7 @@ const PropertyCard = ({ property, activeType }: PropertyCardProps) => {
           <div className="mt-auto flex flex-col gap-[18px]">
             <div className="flex flex-col gap-1.5">
               <span className="text-xs font-medium uppercase leading-[1.35] tracking-[0.1em] text-[#655f56]">
-                {isSublet ? `${priceLabel} · ${tL("Sous-location autorisée", "Subletting allowed", "Subarriendo permitido")}` : priceLabel}
+                {priceLabel}
               </span>
               {amount ? (
                 <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
@@ -126,6 +118,12 @@ const PropertyCard = ({ property, activeType }: PropertyCardProps) => {
                 </p>
               ) : (
                 <p className="font-serif text-[27px] font-medium leading-[1.1]">{tL("Prix sur demande", "Price on request", "Precio bajo petición")}</p>
+              )}
+              {alsoSublet && (
+                <p className="text-sm leading-snug text-[#655f56]">
+                  {tL("ou en sous-location :", "or sublet:", "o en subarriendo:")}{" "}
+                  <span className="font-semibold">{formatPrice(alsoSublet, devise, lang)} {tL("/ mois", "/ month", "/ mes")}</span>
+                </p>
               )}
               {alsoSale && (
                 <p className="text-sm leading-snug text-[#655f56]">
