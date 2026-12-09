@@ -14,6 +14,7 @@ import { useLocalePath } from "@/hooks/useLocalePath";
 import { useLocalizedText } from "@/hooks/useLocalizedText";
 import { BASE_URL } from "@/hooks/useSEO";
 import { LANDINGS, availableFor, findLanding, landingCopyQueryOptions, landingPath, listingsFor } from "@/content/landings";
+import { priceForService, pricedAvailableListings } from "@/lib/listingDisplay";
 import { isUnavailable } from "@/lib/propertyServices";
 import { propertyPath } from "@/lib/propertyUrl";
 import { propertyText } from "@/lib/propertyI18n";
@@ -27,11 +28,6 @@ import { typeName } from "@/lib/propertyI18n";
 
 // Same filter as the catalogue: the pre-render loads this list once for both pages.
 const PUBLIC_STATUTS = ["publie", "vendu-loue"];
-
-// Sublets are rented by the month too; a sublet-only listing may only have the legacy price.
-const priceOf = (property: Bien, landing: Landing) =>
-  (landing.service === "vente" ? property.prix_vente
-    : property.prix_location_longue || (landing.service === "sous-location" ? property.prix : null)) || null;
 
 const absolute = (path: string) => `${BASE_URL}${path === "/" ? "" : path}`;
 
@@ -68,7 +64,7 @@ function SearchLanding() {
   const selfPath = landingPath(landing.id, lang);
 
   // Facts from our own catalogue (no invented market figures).
-  const prices = available.map((property) => ({ value: priceOf(property, landing), devise: property.devise || "MAD" })).filter((p) => p.value);
+  const prices = pricedAvailableListings(available, landing.service);
   const devise = prices[0]?.devise;
   const sameCurrency = prices.filter((p) => p.devise === devise).map((p) => p.value!);
   const format = (value: number) => `${new Intl.NumberFormat(lang).format(value)} ${devise}`;
@@ -83,7 +79,7 @@ function SearchLanding() {
 
   // Long-term rental pages: figures, rent table, areas and FAQ computed from the available listings.
   const rental = landing.service === "location-longue-duree";
-  const rentOf = (property: Bien) => property.prix_location_longue || null;
+  const rentOf = (property: Bien) => priceForService(property, "location-longue-duree");
   const rentRange = (items: Bien[]) => {
     const values = items.map(rentOf).filter((v): v is number => !!v);
     return values.length ? [Math.min(...values), Math.max(...values)] : null;
@@ -103,8 +99,8 @@ function SearchLanding() {
     zones: [...new Set(available.map((property) => zoneLabel(property, lang)))],
     cheapestApartment: cheapestOf(allRentals.filter((property) => property.type === "appartement")),
   };
-  const rentRows = Object.values(available.reduce<Record<string, Bien[]>>((groups, property) => {
-    const key = `${property.type}|${zoneLabel(property, lang)}`;
+  const rentRows = Object.values(available.filter(rentOf).reduce<Record<string, Bien[]>>((groups, property) => {
+    const key = `${property.type}|${zoneOf(property) ?? zoneLabel(property, lang)}`;
     (groups[key] ||= []).push(property);
     return groups;
   }, {})).map((group) => {

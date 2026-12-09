@@ -14,7 +14,7 @@ import BackButton from "@/components/BackButton";
 import { breadcrumbJsonLd } from "@/lib/breadcrumbs";
 import { BASE_URL } from "@/hooks/useSEO";
 import { PageTransition } from "@/components/motion/Animations";
-import { isSoldOnly, isUnavailable } from "@/lib/propertyServices";
+import { getServices, isSoldOnly, isUnavailable } from "@/lib/propertyServices";
 import { propertyIdFromParam, propertyPath } from "@/lib/propertyUrl";
 import { useLocalePath } from "@/hooks/useLocalePath";
 import { useLocalizedText } from "@/hooks/useLocalizedText";
@@ -25,6 +25,7 @@ import { equipmentName, propertyMetaDescription, propertySeoTitle, propertyText,
 import { LANGS, localizePath, type Lang } from "@/i18n/routing";
 import type { BienService } from "@/types/property";
 import { formatPrice } from "@/lib/propertyDetail";
+import { priceForService, selectedService } from "@/lib/listingDisplay";
 import { originRef } from "@/lib/social/attribution";
 import { dealLine } from "@/lib/propertyDeals";
 import PhotoGallery from "@/components/property/PhotoGallery";
@@ -89,11 +90,15 @@ const PropertyDetail = () => {
   // Texts in the page language; without a translation /en and /es show French and stay out of search results.
   const text = propertyText(property, lang);
   const translatedLangs = LANGS.filter((l) => propertyText(property, l).translated);
+  const services = getServices(property);
+  const intent = selectedService(property, new URLSearchParams(search).get("intention"))
+    ?? (services.length === 1 ? services[0] : null);
+  const intentSuffix = intent ? ` · ${serviceName(intent, lang)}` : "";
   const originSuffix = origin ? ` [${origin}]` : "";
   const whatsappUrl = `https://wa.me/212605387041?text=${encodeURIComponent(tL(
-    `Bonjour, je suis intéressé(e) par le bien : ${property.titre} (Réf. ${property.reference})${originSuffix}`,
-    `Hello, I am interested in this property: ${text.titre} (Ref. ${property.reference})${originSuffix}`,
-    `Hola, me interesa este inmueble: ${text.titre} (Ref. ${property.reference})${originSuffix}`,
+    `Bonjour, je suis intéressé(e) par le bien : ${property.titre} (Réf. ${property.reference})${intentSuffix}${originSuffix}`,
+    `Hello, I am interested in this property: ${text.titre} (Ref. ${property.reference})${intentSuffix}${originSuffix}`,
+    `Hola, me interesa este inmueble: ${text.titre} (Ref. ${property.reference})${intentSuffix}${originSuffix}`,
   ))}`;
 
   // Prix de l'offre (priorité à la vente, puis location)
@@ -166,16 +171,16 @@ const PropertyDetail = () => {
 
   // One price line per service offered. Agency rule: rent first, the sale price below it.
   const prices = ([
-    ["location-longue-duree", property.prix_location_longue, tL("/ mois", "/ month", "/ mes"), tL("Loyer mensuel", "Monthly rent", "Alquiler mensual")],
-    ["sous-location", property.services.length > 1 ? property.prix : null, tL("/ mois", "/ month", "/ mes"), tL("Sous-location", "Sublease", "Subarriendo")],
-    ["location-courte-duree", property.prix_location_courte, tL("/ nuit", "/ night", "/ noche"), tL("Prix par nuit", "Price per night", "Precio por noche")],
-    ["vente", property.prix_vente, null, tL("Prix de vente", "Sale price", "Precio de venta")],
+    ["location-longue-duree", priceForService(property, "location-longue-duree"), tL("/ mois", "/ month", "/ mes"), tL("Loyer mensuel", "Monthly rent", "Alquiler mensual")],
+    ["sous-location", priceForService(property, "sous-location"), tL("/ mois", "/ month", "/ mes"), tL("Sous-location", "Sublease", "Subarriendo")],
+    ["location-courte-duree", priceForService(property, "location-courte-duree"), tL("/ nuit", "/ night", "/ noche"), tL("Prix par nuit", "Price per night", "Precio por noche")],
+    ["vente", priceForService(property, "vente"), null, tL("Prix de vente", "Sale price", "Precio de venta")],
   ] as [BienService, number | null, string | null, string][])
-    .filter(([service, amount]) => property.services.includes(service) && amount)
+    .filter(([service, amount]) => services.includes(service) && amount)
     .map(([service, amount, suffix, label]) => ({ service, amount: amount as number, suffix, label }));
-  if (!prices.length && property.prix) prices.push({ service: property.services[0], amount: property.prix, suffix: null, label: tL("Prix", "Price", "Precio") });
   const mainPrice = prices[0];
-  const longTerm = property.services.includes("location-longue-duree");
+  const longTerm = services.includes("location-longue-duree");
+  const subleaseOnly = services.includes("sous-location") && !longTerm && !services.includes("vente");
   const furnished = longTerm ? furnishedOf(property) : null;
   // Deposit: the owner's figure when given, else the rule (two months furnished, one month unfurnished).
   const depositMonths = longTerm ? depositMonthsOf(property) : null;
@@ -274,7 +279,7 @@ const PropertyDetail = () => {
                           {furnished ? tL("Meublé", "Furnished", "Amueblado") : tL("Vide", "Unfurnished", "Sin amueblar")}
                         </span>
                         {depositMonths === 1 ? tL("Caution : 1 mois de loyer", "Deposit: 1 month’s rent", "Fianza: 1 mes de alquiler") : tL(`Caution : ${depositMonths} mois de loyer`, `Deposit: ${depositMonths} months’ rent`, `Fianza: ${depositMonths} meses de alquiler`)}
-                        {deposit && ` (${formatPrice(deposit, property.devise, lang)})`}
+                        {deposit && ` (${formatPrice(deposit, property.devise, lang)}${reference === "DP-26-SALMA" ? tL(" en location familiale", " for a family rental", " para alquiler familiar") : ""})`}
                       </p>
                     )}
                   </div>
@@ -291,7 +296,7 @@ const PropertyDetail = () => {
                   </p>
                 </div>
               )}
-              {!unavailable && <Reassurance rental={longTerm} />}
+              {!unavailable && <Reassurance rental={longTerm} sublease={subleaseOnly} />}
 
               {(text.description_longue || text.description_courte) && (
                 <DescriptionSections text={text.description_longue || text.description_courte} hideTerms={longTerm} />

@@ -491,7 +491,7 @@ export function BienForm({ open, onOpenChange, bien, initialTab = "infos" }: Bie
                     onChange={(v) => set("meuble", v === "oui" ? true : v === "non" ? false : null)}
                     options={[{ value: "inconnu", label: "Non renseigné" }, { value: "oui", label: "Meublé" }, { value: "non", label: "Vide" }]}
                   />
-                  <span className={fieldCls.help}>Sur le site : badge « Meublé » + caution 2 mois, ou « Vide » + caution 1 mois. Non renseigné : rien n’est affiché.</span>
+                  <span className={fieldCls.help}>Sur le site, la caution est par défaut de 2 mois en meublé ou 1 mois en vide. Les conditions confirmées pour un bien priment sur cette règle.</span>
                 </div>
               </section>
 

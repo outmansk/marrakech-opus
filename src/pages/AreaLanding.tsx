@@ -14,11 +14,12 @@ import { AREA_COPY, AREA_PAGES, areaAvailable, areaListings, areaPath, type Area
 import { LANDINGS, availableFor, landingPath } from "@/content/landings";
 import { ZONES, zoneIn } from "@/content/zones";
 import { rentalSections, whatsappFromPage } from "@/content/rentalCopy";
-import { getServices, isUnavailable } from "@/lib/propertyServices";
+import { isMultiPropertySale, pricedAvailableListings } from "@/lib/listingDisplay";
+import { isUnavailable } from "@/lib/propertyServices";
 import { propertyPath } from "@/lib/propertyUrl";
 import { propertyText, typeName } from "@/lib/propertyI18n";
 import { LANGS, type Lang } from "@/i18n/routing";
-import type { Bien } from "@/types/property";
+import type { Bien, BienService } from "@/types/property";
 
 // Area page (/quartiers/route-de-sidi-rahal, /en/areas/…): every listing of one zone, for rent and
 // for sale, with the figures computed from those listings. Rendered from ServiceLanding's routes.
@@ -42,18 +43,17 @@ export default function AreaLanding({ page }: { page: AreaPage }) {
 
   // Figures from our own listings (no market data).
   const format = (value: number, devise: string) => `${new Intl.NumberFormat(lang).format(value)} ${devise}`;
-  const range = (items: Bien[], price: (property: Bien) => number | null | undefined) => {
-    const values = items.map((property) => ({ value: price(property), devise: property.devise || "MAD" })).filter((p): p is typeof p & { value: number } => !!p.value);
+  const range = (items: Bien[], service: BienService) => {
+    const values = pricedAvailableListings(items, service);
     if (!values.length) return null;
     const devise = values[0].devise;
     const same = values.filter((p) => p.devise === devise).map((p) => p.value);
     const [low, high] = [Math.min(...same), Math.max(...same)].map((value) => format(value, devise));
-    return { count: values.length, low, high, single: low === high, text: low === high ? low : `${low} – ${high}` };
+    return { count: same.length, low, high, single: low === high, text: low === high ? low : `${low} – ${high}` };
   };
-  const rentals = available.filter((property) => getServices(property).includes("location-longue-duree"));
-  const sales = available.filter((property) => getServices(property).includes("vente"));
-  const rents = range(rentals, (property) => property.prix_location_longue);
-  const prices = range(sales, (property) => property.prix_vente);
+  const rents = range(available, "location-longue-duree");
+  const prices = range(available.filter((property) => !isMultiPropertySale(property)), "vente");
+  const portfolios = range(available.filter(isMultiPropertySale), "vente");
   const types = [...new Set(available.map((property) => property.type))];
   const typesText = types.map((type) => typeName(type, lang).toLowerCase()).join(", ");
   const perMonth = tL(" / mois", " / month", " / mes");
@@ -74,31 +74,33 @@ export default function AreaLanding({ page }: { page: AreaPage }) {
         `Live In Marrakech ofrece actualmente ${available.length} ${available.length > 1 ? "inmuebles" : "inmueble"} ${where} (${typesText}).`,
       ),
       rents && tL(`À louer à l’année : ${rents.text} par mois.`, `For long-term rent: ${rents.text} a month.`, `En alquiler de larga duración: ${rents.text} al mes.`),
-      prices && tL(`À vendre : ${prices.text}.`, `For sale: ${prices.text}.`, `En venta: ${prices.text}.`),
+      portfolios && tL(`Lot immobilier : ${portfolios.text}.`, `Property portfolio: ${portfolios.text}.`, `Lote inmobiliario: ${portfolios.text}.`),
+      prices && tL(`À vendre hors lot : ${prices.text}.`, `Individual properties for sale: ${prices.text}.`, `Inmuebles individuales en venta: ${prices.text}.`),
     ].filter(Boolean).join(" ") : "";
 
   const facts = [
     { label: tL("Biens disponibles", "Available properties", "Inmuebles disponibles"), value: isLoading ? "…" : String(available.length) },
     ...(rents ? [{ label: tL("Loyers", "Rents", "Alquileres"), value: rents.text + perMonth }] : []),
-    ...(prices ? [{ label: tL("Prix de vente", "Sale prices", "Precios de venta"), value: prices.text }] : []),
+    ...(prices ? [{ label: tL("Prix de vente hors lot", "Individual sale prices", "Precios de venta individuales"), value: prices.text }] : []),
+    ...(portfolios ? [{ label: tL("Lot immobilier", "Property portfolio", "Lote inmobiliario"), value: portfolios.text }] : []),
   ];
 
-  // Confirmed rental rules (1-year lease, deposit 2 months furnished / 1 unfurnished, fee 1 month).
+  // Deposit terms can vary from one listing to another.
   const faq = [
     ...(rents ? [{
       q: tL(`Combien coûte une location ${where} ?`, `How much is a long-term rental ${where}?`, `¿Cuánto cuesta un alquiler ${where}?`),
       a: tL(
-        `Dans notre catalogue, ${rents.single ? `le loyer ${where} est actuellement de ${rents.low}` : `les loyers ${where} vont actuellement de ${rents.low} à ${rents.high}`} par mois (${rents.count} ${rents.count > 1 ? "biens" : "bien"} à louer à l’année). Le bail est d’un an minimum, la caution est de deux mois de loyer pour un logement meublé et d’un mois pour un logement vide, et les frais d’agence sont d’un mois de loyer.`,
-        `In our catalogue, ${rents.single ? `the rent ${where} is currently ${rents.low}` : `rents ${where} currently range from ${rents.low} to ${rents.high}`} a month (${rents.count} ${rents.count > 1 ? "properties" : "property"} for long-term rent). The lease is one year minimum, the deposit is two months’ rent furnished and one month unfurnished, and the agency fee is one month’s rent.`,
-        `En nuestro catálogo, ${rents.single ? `el alquiler ${where} es actualmente de ${rents.low}` : `los alquileres ${where} van actualmente de ${rents.low} a ${rents.high}`} al mes (${rents.count} ${rents.count > 1 ? "inmuebles" : "inmueble"} en alquiler de larga duración). El contrato es de un año mínimo, la fianza es de dos meses amueblado y de un mes sin amueblar, y los honorarios de agencia son de un mes de alquiler.`,
+        `Dans notre catalogue, ${rents.single ? `le loyer ${where} est actuellement de ${rents.low}` : `les loyers ${where} vont actuellement de ${rents.low} à ${rents.high}`} par mois (${rents.count} ${rents.count > 1 ? "biens" : "bien"} à louer à l’année). Le bail est d’un an minimum, la caution dépend du bien et des conditions de location, et les frais d’agence sont d’un mois de loyer.`,
+        `In our catalogue, ${rents.single ? `the rent ${where} is currently ${rents.low}` : `rents ${where} currently range from ${rents.low} to ${rents.high}`} a month (${rents.count} ${rents.count > 1 ? "properties" : "property"} for long-term rent). The lease is one year minimum, the deposit varies by property and rental terms, and the agency fee is one month’s rent.`,
+        `En nuestro catálogo, ${rents.single ? `el alquiler ${where} es actualmente de ${rents.low}` : `los alquileres ${where} van actualmente de ${rents.low} a ${rents.high}`} al mes (${rents.count} ${rents.count > 1 ? "inmuebles" : "inmueble"} en alquiler de larga duración). El contrato es de un año mínimo, la fianza depende del inmueble y de las condiciones de alquiler, y los honorarios de agencia son de un mes de alquiler.`,
       ),
     }] : []),
     ...(prices ? [{
       q: tL(`Y a-t-il des biens à vendre ${where} ?`, `Are there properties for sale ${where}?`, `¿Hay inmuebles en venta ${where}?`),
       a: tL(
-        `Oui : ${prices.count} ${prices.count > 1 ? "biens sont" : "bien est"} à vendre ${where} dans notre catalogue, ${prices.single ? `à ${prices.low}` : `de ${prices.low} à ${prices.high}`}. Avant de signer, votre notaire vérifie le titre foncier et vous donne le détail écrit des frais.`,
-        `Yes: ${prices.count} ${prices.count > 1 ? "properties are" : "property is"} for sale ${where} in our catalogue, ${prices.single ? `at ${prices.low}` : `from ${prices.low} to ${prices.high}`}. Before you sign, your notary checks the land title and gives you a written breakdown of the costs.`,
-        `Sí: ${prices.count} ${prices.count > 1 ? "inmuebles están" : "inmueble está"} en venta ${where} en nuestro catálogo, ${prices.single ? `a ${prices.low}` : `de ${prices.low} a ${prices.high}`}. Antes de firmar, su notario comprueba el título de propiedad y le da el detalle de los gastos por escrito.`,
+        `Oui : ${prices.count} ${prices.count > 1 ? "biens sont" : "bien est"} à vendre ${where} hors lot dans notre catalogue, ${prices.single ? `à ${prices.low}` : `de ${prices.low} à ${prices.high}`}. Avant de signer, votre notaire vérifie le titre foncier et vous donne le détail écrit des frais.`,
+        `Yes: ${prices.count} ${prices.count > 1 ? "properties are" : "property is"} for individual sale ${where} in our catalogue, ${prices.single ? `at ${prices.low}` : `from ${prices.low} to ${prices.high}`}. Before you sign, your notary checks the land title and gives you a written breakdown of the costs.`,
+        `Sí: ${prices.count} ${prices.count > 1 ? "inmuebles están" : "inmueble está"} en venta individual ${where} en nuestro catálogo, ${prices.single ? `a ${prices.low}` : `de ${prices.low} a ${prices.high}`}. Antes de firmar, su notario comprueba el título de propiedad y le da el detalle de los gastos por escrito.`,
       ),
     }] : []),
     {

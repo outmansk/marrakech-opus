@@ -94,18 +94,19 @@ export const ZONES: Record<ZoneId, { label: Record<Lang, string>; text: Record<L
 };
 
 const QUARTIER_TO_ZONE: Record<string, ZoneId> = {
-  "Route de Fes": "route-de-fes",
-  Chrifia: "chrifia",
-  Palmeraie: "palmeraie",
-  Medina: "medina",
-  "Route d'Essaouira": "route-essaouira",
-  Gueliz: "gueliz",
-  "Route de l'Ourika": "route-ourika",
+  "route de fes": "route-de-fes",
+  chrifia: "chrifia",
+  palmeraie: "palmeraie",
+  medina: "medina",
+  "route d'essaouira": "route-essaouira",
+  gueliz: "gueliz",
+  "route de l'ourika": "route-ourika",
 };
 
 /** Zone of a property: from its quartier, else from the confirmed facts file. */
 export function zoneOf(property: Pick<Bien, "id" | "quartier">): ZoneId | null {
-  const fromQuartier = property.quartier ? QUARTIER_TO_ZONE[property.quartier.trim()] : undefined;
+  const normalized = property.quartier?.trim().normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/’/g, "'");
+  const fromQuartier = normalized && Object.prototype.hasOwnProperty.call(QUARTIER_TO_ZONE, normalized) ? QUARTIER_TO_ZONE[normalized] : undefined;
   return fromQuartier ?? FACTS[property.id]?.zone ?? null;
 }
 
@@ -135,9 +136,15 @@ export function inZone(property: Pick<Bien, "id" | "quartier">, lang: Lang) {
   return `${lang === "fr" ? "à" : lang === "en" ? "in" : "en"} ${property.quartier?.trim() || "Marrakech"}`;
 }
 
+// Per-listing rental terms confirmed by the agency, independent of furnishing.
+const CONFIRMED_DEPOSIT_MONTHS: Readonly<Partial<Record<string, number>>> = {
+  "DP-26-AGFAY": 3,
+  "DP-26-SALMA": 2,
+};
+
 /** Deposit in months of rent: the owner's figure when given, else the rule (2 furnished, 1 unfurnished); null = unknown. */
-export function depositMonthsOf(property: Pick<Bien, "id" | "meuble">): number | null {
-  const owner = FACTS[property.id]?.caution_mois;
+export function depositMonthsOf(property: Pick<Bien, "id" | "meuble" | "reference">): number | null {
+  const owner = CONFIRMED_DEPOSIT_MONTHS[property.reference?.trim().toUpperCase() ?? ""] ?? FACTS[property.id]?.caution_mois;
   if (owner) return owner;
   const furnished = furnishedOf(property);
   return furnished === null ? null : furnished ? 2 : 1;

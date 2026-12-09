@@ -4,7 +4,7 @@ import { getServices } from "@/lib/propertyServices";
 import { useLocalizedText } from "@/hooks/useLocalizedText";
 
 /** "Furnished · deposit 2 months" / "Unfurnished · deposit 1 month" on long-term rentals; nothing while not specified. */
-export default function FurnishedBadge({ property, className = "" }: { property: Pick<Bien, "id" | "meuble" | "services" | "service">; className?: string }) {
+export default function FurnishedBadge({ property, className = "", showDeposit = true }: { property: Pick<Bien, "id" | "meuble" | "reference" | "services" | "service">; className?: string; showDeposit?: boolean }) {
   const tL = useLocalizedText();
   const furnished = furnishedOf(property);
   const months = depositMonthsOf(property);
@@ -14,9 +14,9 @@ export default function FurnishedBadge({ property, className = "" }: { property:
       <span className="bg-[#5f6746] px-2 py-1 font-semibold uppercase tracking-[0.1em] text-white">
         {furnished ? tL("Meublé", "Furnished", "Amueblado") : tL("Vide", "Unfurnished", "Sin amueblar")}
       </span>
-      <span className="text-[#655f56]">
+      {showDeposit && <span className="text-[#655f56]">
         {months === 1 ? tL("Caution : 1 mois", "Deposit: 1 month", "Fianza: 1 mes") : tL(`Caution : ${months} mois`, `Deposit: ${months} months`, `Fianza: ${months} meses`)}
-      </span>
+      </span>}
     </span>
   );
 }

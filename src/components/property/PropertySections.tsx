@@ -62,14 +62,16 @@ export function SpecsGrid({ property }: { property: Bien }) {
 }
 
 /** What the agency actually offers: confirmed facts only. */
-export function Reassurance({ rental }: { rental: boolean }) {
+export function Reassurance({ rental, sublease = false }: { rental: boolean; sublease?: boolean }) {
   const tL = useLocalizedText();
   const { lang } = useLocalePath();
   const after = AFTERCARE[lang].short;
   const items: { icon: LucideIcon; strong: string; text: string }[] = [
     { icon: Video, strong: tL("Visite sur place ou en vidéo", "In-person or video viewing", "Visita en persona o por vídeo"), text: tL("organisée avec vous sur WhatsApp.", "arranged with you on WhatsApp.", "organizada con usted por WhatsApp.") },
     { icon: MessageCircle, strong: tL("Un seul contact", "One point of contact", "Un único contacto"), text: tL(`téléphone et WhatsApp au ${AGENCY.phoneDisplay}.`, `phone and WhatsApp on ${AGENCY.phoneDisplay}.`, `teléfono y WhatsApp en el ${AGENCY.phoneDisplay}.`) },
-    rental
+    sublease
+      ? { icon: FileText, strong: tL("Conditions de sous-location", "Sublease terms", "Condiciones del subarriendo"), text: tL("à convenir avant la signature du bail.", "to be agreed before the lease is signed.", "se acuerdan antes de firmar el contrato.") }
+      : rental
       ? { icon: FileText, strong: tL("Dossier simple", "Simple paperwork", "Trámites sencillos"), text: tL("un passeport ou une carte d’identité suffit.", "a passport or national ID card is all you need.", "basta con un pasaporte o un documento de identidad.") }
       : { icon: KeyRound, strong: tL("Accompagnement", "Support", "Acompañamiento"), text: tL("de la visite jusqu’à la signature chez le notaire.", "from the viewing to signing at the notary.", "desde la visita hasta la firma ante notario.") },
     { icon: Wrench, strong: after.strong, text: after.text },
@@ -77,7 +79,7 @@ export function Reassurance({ rental }: { rental: boolean }) {
   return (
     <div className="rounded-xl bg-primary-soft p-4 md:p-5">
       <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-        {rental ? tL("Louer avec Live In Marrakech", "Renting with Live In Marrakech", "Alquilar con Live In Marrakech") : tL("Acheter avec Live In Marrakech", "Buying with Live In Marrakech", "Comprar con Live In Marrakech")}
+        {sublease ? tL("Sous-louer avec Live In Marrakech", "Subleasing with Live In Marrakech", "Subarrendar con Live In Marrakech") : rental ? tL("Louer avec Live In Marrakech", "Renting with Live In Marrakech", "Alquilar con Live In Marrakech") : tL("Acheter avec Live In Marrakech", "Buying with Live In Marrakech", "Comprar con Live In Marrakech")}
       </p>
       <ul className="grid gap-2.5 text-sm text-foreground/85 md:grid-cols-2 md:gap-4">
         {items.map(({ icon: Icon, strong, text }) => (
@@ -244,7 +246,9 @@ export function RentalTerms({ property }: { property: Bien }) {
     <section className="rounded-xl bg-muted/50 p-4 md:p-5">
       <h2 className="mb-3 flex items-center gap-2 font-serif text-[24px] text-foreground">
         <FileText size={20} strokeWidth={1.5} className="text-primary" aria-hidden="true" />
-        {tL("Conditions de location", "Rental terms", "Condiciones de alquiler")}
+        {property.reference?.trim() === "DP-26-SALMA"
+          ? tL("Conditions de location familiale", "Family rental terms", "Condiciones del alquiler familiar")
+          : tL("Conditions de location", "Rental terms", "Condiciones de alquiler")}
       </h2>
       <dl className="flex flex-col text-sm">
         {rows.map((row, i) => (
