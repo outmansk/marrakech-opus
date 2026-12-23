@@ -503,6 +503,11 @@ export type Database = {
           signe_le: string | null
           empreinte_finale: string | null
           created_at: string
+          jeton_suivi: string
+          resume: string | null
+          document_pdf: string | null
+          document_sha256: string | null
+          document_pages: string[] | null
         }
         Insert: { [_ in never]: never }
         Update: { [_ in never]: never }
@@ -829,11 +834,19 @@ export type Database = {
         Args: { p_jeton: string }
         Returns: Json
       }
+      contrat_document: {
+        Args: { p_jeton: string }
+        Returns: string[] | null
+      }
+      contrat_suivi: {
+        Args: { p_jeton: string }
+        Returns: Json
+      }
       signer_contrat: {
         Args: {
           p_jeton: string
           p_nom: string
-          p_piece_identite: string
+          p_piece_identite: string | null
           p_accepte: boolean
           p_empreinte_texte: string
           p_signature: string | null
