@@ -2,8 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { LucideIcon } from "lucide-react";
 import {
-  ArrowUpDown, Bath, Wrench, BedDouble, Car, Check, Clock, CookingPot, Droplets, Dumbbell, FileText, Flame, Home, KeyRound,
-  ArrowRight, MapPin, Maximize, MessageCircle, Route, ShieldCheck, Snowflake, Sofa, Sparkles, Sprout, Sun, Thermometer, Trees, Video, Waves, Wifi,
+  ArrowRight, ArrowUpDown, Car, Clock, CookingPot, Droplets, Dumbbell, FileText, Flame, Home, KeyRound, MapPin, MessageCircle, ShieldCheck, Snowflake, Sofa, Sun, Thermometer, Trees, Tv, Video, Waves, Wifi, Wrench,
 } from "lucide-react";
 import type { Bien } from "@/types/property";
 import type { Lang } from "@/i18n/routing";
@@ -39,20 +38,19 @@ const area = (value: number, lang: Lang) => `${groupDigits(value, lang)} m²`;
 export function SpecsGrid({ property }: { property: Bien }) {
   const tL = useLocalizedText();
   const { lang } = useLocalePath();
-  const specs: { icon: LucideIcon; value: string; label: string }[] = [];
-  if (property.chambres != null) specs.push({ icon: BedDouble, value: String(property.chambres), label: property.chambres > 1 ? tL("Chambres", "Bedrooms", "Dormitorios") : tL("Chambre", "Bedroom", "Dormitorio") });
-  if (property.salles_de_bain != null) specs.push({ icon: Bath, value: String(property.salles_de_bain), label: property.salles_de_bain > 1 ? tL("Salles de bain", "Bathrooms", "Baños") : tL("Salle de bain", "Bathroom", "Baño") });
-  if (property.surface_terrain) specs.push({ icon: Trees, value: area(property.surface_terrain, lang), label: tL("Terrain", "Plot", "Parcela") });
-  if (property.surface_habitable && property.surface_habitable !== property.surface_terrain) specs.push({ icon: Maximize, value: area(property.surface_habitable, lang), label: tL("Surface habitable", "Living area", "Superficie habitable") });
+  const specs: { value: string; label: string }[] = [];
+  if (property.chambres != null) specs.push({ value: String(property.chambres), label: property.chambres > 1 ? tL("Chambres", "Bedrooms", "Dormitorios") : tL("Chambre", "Bedroom", "Dormitorio") });
+  if (property.salles_de_bain != null) specs.push({ value: String(property.salles_de_bain), label: property.salles_de_bain > 1 ? tL("Salles de bain", "Bathrooms", "Baños") : tL("Salle de bain", "Bathroom", "Baño") });
+  if (property.surface_terrain) specs.push({ value: area(property.surface_terrain, lang), label: tL("Terrain", "Plot", "Parcela") });
+  if (property.surface_habitable && property.surface_habitable !== property.surface_terrain) specs.push({ value: area(property.surface_habitable, lang), label: tL("Surface habitable", "Living area", "Superficie habitable") });
   if (!specs.length) return null;
   return (
     <dl className={`grid grid-cols-2 overflow-hidden rounded-xl border border-border/70 bg-card ${specs.length >= 4 ? "md:grid-cols-4" : specs.length === 3 ? "md:grid-cols-3" : ""}`}>
-      {specs.map(({ icon: Icon, value, label }, index) => (
+      {specs.map(({ value, label }, index) => (
         <div
           key={label}
           className={`flex flex-col gap-1.5 px-4 py-4 md:px-5 md:py-5 ${index % 2 === 1 ? "border-l border-border/70" : ""} ${index >= 2 ? "border-t border-border/70 md:border-t-0" : ""} ${index >= 1 ? "md:border-l" : ""}`}
         >
-          <Icon size={20} strokeWidth={1.25} className="text-accent" aria-hidden="true" />
           <dt className="order-3 text-[11px] font-medium uppercase tracking-[0.14em] text-muted-foreground">{label}</dt>
           <dd className="order-2 m-0 whitespace-nowrap font-serif text-[30px] font-medium leading-none lining-nums text-foreground md:text-[34px]">{value}</dd>
         </div>
@@ -84,7 +82,7 @@ export function Reassurance({ rental, sublease = false }: { rental: boolean; sub
       <ul className="grid gap-2.5 text-sm text-foreground/85 md:grid-cols-2 md:gap-4">
         {items.map(({ icon: Icon, strong, text }) => (
           <li key={strong} className="flex items-start gap-2.5">
-            <Icon size={18} strokeWidth={1.5} className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+            <Icon size={18} strokeWidth={1.25} className="mt-0.5 shrink-0 text-foreground/55" aria-hidden="true" />
             <span><strong className="font-semibold">{strong} :</strong> {text}</span>
           </li>
         ))}
@@ -97,16 +95,6 @@ export function Reassurance({ rental, sublease = false }: { rental: boolean; sub
 
 const TERMS_HEADING = /^(conditions|terms|condiciones)$/i;
 
-const blockIcon = (title: string): LucideIcon => {
-  const t = title.toLowerCase();
-  if (/ferme|farm|finca/.test(t)) return Sprout;
-  if (/ext[ée]rieur|outside|exterior|jardin|garden|piscine|pool/.test(t)) return Trees;
-  if (/r[ée]sidence|urbanizaci|s[ée]curit|security/.test(t)) return ShieldCheck;
-  if (/acc[eè]s|access|acceso/.test(t)) return Route;
-  if (/villa|maison|house|appartement|apartment|piso|riad|casa/.test(t)) return Home;
-  return Sparkles;
-};
-
 function BlockBody({ body }: { body: string }) {
   const lines = body.split("\n").map((line) => line.trim()).filter(Boolean);
   const bullets = lines.filter((line) => line.startsWith("•"));
@@ -115,7 +103,7 @@ function BlockBody({ body }: { body: string }) {
       <ul className="grid gap-1.5 sm:grid-cols-2">
         {bullets.map((line) => (
           <li key={line} className="flex items-start gap-2">
-            <Check size={16} strokeWidth={1.75} className="mt-1 shrink-0 text-primary" aria-hidden="true" />
+            <span aria-hidden="true" className="mt-[0.8em] h-px w-3 shrink-0 bg-accent" />
             <span>{line.replace(/^•\s*/, "")}</span>
           </li>
         ))}
@@ -141,10 +129,7 @@ export function DescriptionSections({ text, hideTerms }: { text: string; hideTer
           {blocks.map((block, i) =>
             block.title ? (
               <div key={i} className={`${card} p-4 md:p-5`}>
-                <h3 className="mb-2.5 flex items-center gap-2.5 font-serif text-xl text-foreground">
-                  {(() => { const Icon = blockIcon(block.title); return <Icon size={20} strokeWidth={1.5} className="text-primary" aria-hidden="true" />; })()}
-                  {block.title}
-                </h3>
+                <h3 className="mb-2.5 font-serif text-xl text-foreground">{block.title}</h3>
                 <div className="text-[15px] font-light leading-relaxed text-foreground/80"><BlockBody body={block.body} /></div>
               </div>
             ) : (
@@ -162,7 +147,8 @@ export function DescriptionSections({ text, hideTerms }: { text: string; hideTer
 const AMENITY_ICONS: Record<string, LucideIcon> = {
   Piscine: Waves, Jardin: Trees, Climatisation: Snowflake, "Chauffage central": Thermometer, "Cuisine équipée": CookingPot,
   Parking: Car, "Gardiennage 24/7": ShieldCheck, Ascenseur: ArrowUpDown, "Salle de sport": Dumbbell, Terrasse: Sun,
-  Hammam: Droplets, Cheminée: Flame, "Internet Fibre": Wifi, Meublé: Sofa,
+  Hammam: Droplets, Cheminée: Flame, "Internet Fibre": Wifi, Meublé: Sofa, Télévision: Tv, Garage: Car,
+  "Terrasse panoramique": Sun, "Logement du personnel": Home,
 };
 
 export function AmenitiesGrid({ equipements, lang }: { equipements: string[]; lang: Lang }) {
@@ -173,10 +159,10 @@ export function AmenitiesGrid({ equipements, lang }: { equipements: string[]; la
       <SectionHeading title={tL("Équipements et prestations", "Features and amenities", "Equipamiento y servicios")} />
       <ul className="grid grid-cols-2 gap-x-6 border-t border-border/70 md:grid-cols-3">
         {equipements.map((eq) => {
-          const Icon = AMENITY_ICONS[eq] ?? Check;
+          const Icon = AMENITY_ICONS[eq];
           return (
             <li key={eq} className="flex min-h-[52px] items-center gap-3 border-b border-border/70 py-3">
-              <Icon size={20} strokeWidth={1.25} className="shrink-0 text-accent" aria-hidden="true" />
+              {Icon ? <Icon size={18} strokeWidth={1.25} className="shrink-0 text-foreground/55" aria-hidden="true" /> : <span aria-hidden="true" className="h-px w-[18px] shrink-0 bg-foreground/40" />}
               <span className="text-[14px] text-foreground/85">{equipmentName(eq, lang)}</span>
             </li>
           );

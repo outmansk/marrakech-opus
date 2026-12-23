@@ -1,16 +1,7 @@
-import type { LucideIcon } from "lucide-react";
-import { Globe2, Handshake, MessageCircle, Plug, Sparkles, Wrench } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import { useLocalePath } from "@/hooks/useLocalePath";
-import { AFTERCARE, type AftercareServiceId } from "@/content/aftercare";
+import { AFTERCARE } from "@/content/aftercare";
 import { AGENCY } from "@/content/agency";
-
-const ICONS: Record<AftercareServiceId, LucideIcon> = {
-  travaux: Wrench,
-  entretien: Sparkles,
-  mediation: Handshake,
-  installation: Plug,
-  distance: Globe2,
-};
 
 /** Home page section: the agency stays the client's contact after the signature (texts in content/aftercare.ts). */
 export default function AfterSignature() {
@@ -37,33 +28,21 @@ export default function AfterSignature() {
           ))}
         </ol>
 
-        <div className="grid gap-8 lg:grid-cols-[7fr_5fr] lg:gap-20">
+        <div className="grid gap-10 lg:grid-cols-[7fr_5fr] lg:gap-20">
           <div className="flex flex-col gap-5">
             <h3 className="font-serif text-[26px] leading-tight lg:text-[34px]">{copy.servicesTitle}</h3>
-            <ul className="grid gap-3.5 sm:grid-cols-2 lg:gap-5">
-              {copy.services.map(({ id, title, text }) => {
-                const Icon = ICONS[id];
-                return (
-                  <li key={id} className="flex items-start gap-3.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#a4573e]/40 text-[#a4573e] lg:h-10 lg:w-10">
-                      <Icon size={18} strokeWidth={1.4} aria-hidden="true" />
-                    </span>
-                    <span className="flex flex-col gap-0.5">
-                      <span className="text-[15px] font-medium text-[#211f1b]">{title}</span>
-                      <span className="text-[13px] leading-[1.55] text-[#655f56] lg:text-sm lg:leading-[1.6]">{text}</span>
-                    </span>
-                  </li>
-                );
-              })}
+            <ul className="grid border-t border-[#211f1b]/[0.12] sm:grid-cols-2 sm:gap-x-10">
+              {copy.services.map(({ id, title, text }) => (
+                <li key={id} className="flex flex-col gap-1 border-b border-[#211f1b]/[0.12] py-4">
+                  <span className="text-[15px] font-medium text-[#211f1b]">{title}</span>
+                  <span className="text-sm leading-[1.6] text-[#655f56]">{text}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
-          <div className="flex flex-col gap-5 lg:gap-6">
-            <figure className="flex flex-col gap-3 border-l-2 border-[#a4573e] bg-[#ede5d8] px-5 py-5 lg:px-8 lg:py-8">
-              <figcaption className="text-[11px] font-medium uppercase leading-none tracking-[0.2em] text-[#a4573e]">{copy.storyLabel}</figcaption>
-              <blockquote className="font-serif text-[19px] italic leading-[1.4] text-[#211f1b] lg:text-2xl">{copy.story}</blockquote>
-            </figure>
-            <p className="text-sm leading-[1.7] text-[#655f56]">{copy.pricing}</p>
+          <div className="flex flex-col gap-5 lg:justify-end lg:gap-6">
+            <p className="border-l-2 border-[#a4573e] pl-5 text-[15px] leading-[1.7] text-[#211f1b] lg:text-base">{copy.pricing}</p>
             <a
               href={whatsapp}
               target="_blank"

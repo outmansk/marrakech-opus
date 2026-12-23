@@ -69,7 +69,6 @@ export default function About() {
             <li key={id}><strong>{title}</strong> — {text}</li>
           ))}
         </ul>
-        <p><em>{after.storyLabel} : </em>{after.story}</p>
         <p>{after.pricing}</p>
       </section>
 

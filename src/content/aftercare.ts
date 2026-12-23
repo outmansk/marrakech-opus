@@ -4,6 +4,7 @@ import type { Lang } from "@/i18n/routing";
 // Confirmed by the agency (Nov 2026): for every client (tenants, buyers, owners), included in the agency
 // fee, sometimes charged when the work is large. Shown on the home page, the property page, the About
 // page and in the long-term rental FAQ; mirrored in llms.txt (scripts/generate-sitemap.cjs, AFTERCARE).
+// Plain, factual wording only: no client stories or examples.
 
 export type AftercareServiceId = "travaux" | "entretien" | "mediation" | "installation" | "distance";
 
@@ -14,8 +15,6 @@ interface AftercareCopy {
   moments: { label: string; text: string }[];
   servicesTitle: string;
   services: { id: AftercareServiceId; title: string; text: string }[];
-  storyLabel: string;
-  story: string;
   pricing: string;
   cta: string;
   whatsapp: string;
@@ -27,86 +26,80 @@ interface AftercareCopy {
 export const AFTERCARE: Record<Lang, AftercareCopy> = {
   fr: {
     eyebrow: "Après la signature",
-    title: "On ne vous laisse pas à la signature.",
-    intro: "Trouver le bien n’est que le début. Une fois installé, les vraies questions arrivent : une fuite, des travaux, une femme de ménage de confiance, un souci avec le propriétaire. Vous gardez le même interlocuteur, joignable sur WhatsApp, pendant toute votre location, après votre achat ou quand vous êtes loin de votre bien.",
+    title: "Nous restons à vos côtés après la signature.",
+    intro: "Une fois le bail ou l’acte signé, vous gardez le même contact à l’agence. Pour toute question sur votre logement, vous nous écrivez sur WhatsApp et nous nous en occupons.",
     moments: [
-      { label: "Avant", text: "Nous cherchons avec vous, nous organisons les visites et nous négocions." },
-      { label: "Le jour J", text: "État des lieux, remise des clés, eau, électricité et internet." },
-      { label: "Après", text: "Nous restons votre contact sur place pour tout ce qui touche au logement." },
+      { label: "Avant", text: "Nous cherchons le bien avec vous, organisons les visites et négocions le prix." },
+      { label: "À l’entrée", text: "Nous faisons l’état des lieux, vous remettons les clés et lançons l’eau, l’électricité et internet." },
+      { label: "Ensuite", text: "Nous restons votre interlocuteur sur place, aussi longtemps que vous en avez besoin." },
     ],
-    servicesTitle: "Ce que nous organisons pour vous",
+    servicesTitle: "Ce dont nous nous occupons",
     services: [
-      { id: "travaux", title: "Travaux et réparations", text: "Plombier, électricien, peintre : nous trouvons des artisans de confiance et nous surveillons le chantier." },
-      { id: "entretien", title: "Entretien de la maison", text: "Femme de ménage, jardinier, entretien de la piscine." },
-      { id: "mediation", title: "Un souci avec le propriétaire", text: "Nous faisons le lien et cherchons la solution avec chacun." },
-      { id: "installation", title: "Mise en route", text: "Ouverture de l’eau, de l’électricité et d’internet." },
-      { id: "distance", title: "Propriétaires à distance", text: "Suivi du bien et des locataires quand vous n’êtes pas à Marrakech." },
+      { id: "travaux", title: "Travaux et réparations", text: "Nous trouvons un artisan fiable et suivons les travaux jusqu’au bout." },
+      { id: "entretien", title: "Entretien", text: "Ménage, jardin et piscine." },
+      { id: "mediation", title: "Relation avec le propriétaire", text: "En cas de désaccord, nous faisons le lien entre vous." },
+      { id: "installation", title: "Installation", text: "Eau, électricité et internet." },
+      { id: "distance", title: "Propriétaires à l’étranger", text: "Nous suivons votre bien et vos locataires pendant votre absence." },
     ],
-    storyLabel: "Un exemple",
-    story: "Un client français devait refaire entièrement sa cuisine. Nous avons trouvé le plombier et les artisans, puis surveillé le chantier du début à la fin. Il n’a eu qu’un seul interlocuteur et n’a jamais été seul face aux entreprises.",
-    pricing: "Cet accompagnement est inclus dans nos frais d’agence. Pour un chantier important, le suivi peut être facturé : nous en parlons avec vous avant de commencer.",
-    cta: "En parler sur WhatsApp",
+    pricing: "Ce service est compris dans nos frais d’agence. Seuls les gros travaux peuvent être facturés, toujours après accord avec vous.",
+    cta: "Nous écrire sur WhatsApp",
     whatsapp: "Bonjour, j’aimerais en savoir plus sur votre accompagnement après la signature.",
-    short: { strong: "Après la signature", text: "nous restons votre contact : travaux, ménage, souci avec le propriétaire." },
+    short: { strong: "Après la signature", text: "nous restons votre contact : travaux, ménage, relation avec le propriétaire." },
     faq: {
       q: "L’agence vous aide-t-elle après la signature du bail ?",
-      a: "Oui. Après la signature, Live In Marrakech reste votre contact : artisans pour les travaux et les réparations, avec le suivi du chantier, femme de ménage, jardinier, entretien de la piscine, lien avec le propriétaire en cas de souci, mise en route de l’eau, de l’électricité et d’internet. C’est inclus dans les frais d’agence ; un gros chantier peut être facturé à part, annoncé à l’avance.",
+      a: "Oui. Après la signature, Live In Marrakech reste votre contact : artisans pour les travaux et les réparations, avec le suivi du chantier, ménage, jardin, entretien de la piscine, lien avec le propriétaire en cas de désaccord, installation de l’eau, de l’électricité et d’internet. C’est compris dans les frais d’agence ; de gros travaux peuvent être facturés, toujours après accord.",
     },
   },
   en: {
     eyebrow: "After the signature",
-    title: "We don’t leave you once the contract is signed.",
-    intro: "Finding the home is only the beginning. Once you have moved in, the real questions come up: a leak, some work to do, a cleaner you can trust, an issue with the landlord. You keep the same contact, on WhatsApp, for as long as you rent, after you buy, or while you are away from your property.",
+    title: "We stay by your side after the signature.",
+    intro: "Once the lease or the deed is signed, you keep the same contact at the agency. For any question about your home, you message us on WhatsApp and we take care of it.",
     moments: [
-      { label: "Before", text: "We search with you, arrange the viewings and negotiate." },
-      { label: "Moving day", text: "Check-in inventory, key handover, water, electricity and internet." },
-      { label: "After", text: "We stay your local contact for anything to do with the home." },
+      { label: "Before", text: "We search with you, arrange the viewings and negotiate the price." },
+      { label: "Moving in", text: "We do the check-in inventory, hand over the keys and set up water, electricity and internet." },
+      { label: "After", text: "We remain your local contact for as long as you need us." },
     ],
-    servicesTitle: "What we arrange for you",
+    servicesTitle: "What we take care of",
     services: [
-      { id: "travaux", title: "Works and repairs", text: "Plumber, electrician, painter: we find trusted tradespeople and oversee the work." },
-      { id: "entretien", title: "Home upkeep", text: "Cleaner, gardener, pool maintenance." },
-      { id: "mediation", title: "An issue with the landlord", text: "We act as the go-between and work out a solution with both sides." },
-      { id: "installation", title: "Getting set up", text: "Water, electricity and internet connection." },
-      { id: "distance", title: "Owners living abroad", text: "We look after the property and the tenants while you are away from Marrakech." },
+      { id: "travaux", title: "Works and repairs", text: "We find a reliable tradesperson and follow the work to the end." },
+      { id: "entretien", title: "Upkeep", text: "Cleaning, garden and pool." },
+      { id: "mediation", title: "Dealing with the landlord", text: "If there is a disagreement, we act as the go-between." },
+      { id: "installation", title: "Setting up", text: "Water, electricity and internet." },
+      { id: "distance", title: "Owners living abroad", text: "We look after your property and your tenants while you are away." },
     ],
-    storyLabel: "An example",
-    story: "A French client needed to redo his whole kitchen. We found the plumber and the tradespeople, then oversaw the work from start to finish. He had a single contact and never had to deal with the contractors on his own.",
-    pricing: "This support is included in our agency fee. For a large project, overseeing the work may be charged separately: we discuss it with you before anything starts.",
-    cta: "Talk about it on WhatsApp",
+    pricing: "This service is included in our agency fee. Only large works may be charged, always with your agreement first.",
+    cta: "Message us on WhatsApp",
     whatsapp: "Hello, I would like to know more about your support after the signature.",
-    short: { strong: "After the signature", text: "we stay your contact: repairs, cleaning, any issue with the landlord." },
+    short: { strong: "After the signature", text: "we stay your contact: repairs, cleaning, dealing with the landlord." },
     faq: {
       q: "Does the agency help after the lease is signed?",
-      a: "Yes. After the signature, Live In Marrakech stays your contact: tradespeople for works and repairs, with the work overseen, a cleaner, a gardener, pool maintenance, a go-between with the landlord if there is an issue, and getting water, electricity and internet set up. It is included in the agency fee; a large project may be charged separately, agreed in advance.",
+      a: "Yes. After the signature, Live In Marrakech stays your contact: tradespeople for works and repairs, with the work followed up, cleaning, garden, pool upkeep, a go-between with the landlord if there is a disagreement, and setting up water, electricity and internet. It is included in the agency fee; large works may be charged, always with your agreement first.",
     },
   },
   es: {
     eyebrow: "Después de la firma",
-    title: "No le dejamos solo después de la firma.",
-    intro: "Encontrar la vivienda es solo el principio. Una vez instalado, llegan las verdaderas preguntas: una fuga, unas obras, una asistenta de confianza, un problema con el propietario. Usted mantiene el mismo interlocutor, por WhatsApp, durante todo el alquiler, después de la compra o mientras está lejos de su inmueble.",
+    title: "Seguimos a su lado después de la firma.",
+    intro: "Una vez firmado el contrato o la escritura, mantiene el mismo contacto en la agencia. Para cualquier pregunta sobre su vivienda, nos escribe por WhatsApp y nos ocupamos.",
     moments: [
-      { label: "Antes", text: "Buscamos con usted, organizamos las visitas y negociamos." },
-      { label: "El día de la entrada", text: "Inventario de entrada, entrega de llaves, agua, electricidad e internet." },
-      { label: "Después", text: "Seguimos siendo su contacto en Marrakech para todo lo relacionado con la vivienda." },
+      { label: "Antes", text: "Buscamos la vivienda con usted, organizamos las visitas y negociamos el precio." },
+      { label: "La entrada", text: "Hacemos el inventario, le entregamos las llaves y damos de alta el agua, la luz e internet." },
+      { label: "Después", text: "Seguimos siendo su contacto en Marrakech todo el tiempo que lo necesite." },
     ],
-    servicesTitle: "Lo que organizamos por usted",
+    servicesTitle: "De qué nos ocupamos",
     services: [
-      { id: "travaux", title: "Obras y reparaciones", text: "Fontanero, electricista, pintor: buscamos profesionales de confianza y supervisamos la obra." },
-      { id: "entretien", title: "Mantenimiento de la casa", text: "Asistenta, jardinero, mantenimiento de la piscina." },
-      { id: "mediation", title: "Un problema con el propietario", text: "Hacemos de enlace y buscamos la solución con ambas partes." },
-      { id: "installation", title: "Puesta en marcha", text: "Alta del agua, la electricidad e internet." },
-      { id: "distance", title: "Propietarios a distancia", text: "Seguimiento del inmueble y de los inquilinos cuando usted no está en Marrakech." },
+      { id: "travaux", title: "Obras y reparaciones", text: "Buscamos un profesional de confianza y seguimos la obra hasta el final." },
+      { id: "entretien", title: "Mantenimiento", text: "Limpieza, jardín y piscina." },
+      { id: "mediation", title: "Relación con el propietario", text: "Si hay un desacuerdo, hacemos de enlace entre ustedes." },
+      { id: "installation", title: "Instalación", text: "Agua, luz e internet." },
+      { id: "distance", title: "Propietarios en el extranjero", text: "Seguimos su inmueble y a sus inquilinos durante su ausencia." },
     ],
-    storyLabel: "Un ejemplo",
-    story: "Un cliente francés tenía que rehacer toda su cocina. Buscamos al fontanero y a los profesionales, y supervisamos la obra de principio a fin. Tuvo un solo interlocutor y nunca estuvo solo frente a las empresas.",
-    pricing: "Este acompañamiento está incluido en nuestros honorarios de agencia. En una obra importante, la supervisión puede facturarse aparte: lo hablamos con usted antes de empezar.",
-    cta: "Hablarlo por WhatsApp",
+    pricing: "Este servicio está incluido en nuestros honorarios. Solo las obras importantes pueden facturarse, siempre con su acuerdo previo.",
+    cta: "Escribirnos por WhatsApp",
     whatsapp: "Hola, me gustaría saber más sobre su acompañamiento después de la firma.",
-    short: { strong: "Después de la firma", text: "seguimos siendo su contacto: obras, limpieza, problemas con el propietario." },
+    short: { strong: "Después de la firma", text: "seguimos siendo su contacto: obras, limpieza, relación con el propietario." },
     faq: {
       q: "¿La agencia ayuda después de firmar el contrato?",
-      a: "Sí. Después de la firma, Live In Marrakech sigue siendo su contacto: profesionales para obras y reparaciones, con la obra supervisada, asistenta, jardinero, mantenimiento de la piscina, enlace con el propietario si hay un problema y alta del agua, la electricidad e internet. Está incluido en los honorarios de agencia; una obra importante puede facturarse aparte, acordado de antemano.",
+      a: "Sí. Después de la firma, Live In Marrakech sigue siendo su contacto: profesionales para obras y reparaciones, con seguimiento de la obra, limpieza, jardín, mantenimiento de la piscina, enlace con el propietario si hay un desacuerdo y alta del agua, la luz e internet. Está incluido en los honorarios; las obras importantes pueden facturarse, siempre con acuerdo previo.",
     },
   },
 };

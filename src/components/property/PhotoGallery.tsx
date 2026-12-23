@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useAutoScroll } from "@/hooks/useAutoScroll";
 import { ArrowLeft, Camera, ChevronLeft, ChevronRight, Expand } from "lucide-react";
 import OptimizedImage from "@/components/ui/OptimizedImage";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -17,6 +18,8 @@ export default function PhotoGallery({ images, alt, badges }: { images: string[]
   const [main, setMain] = useState(0);
   const trackRef = useRef<HTMLDivElement>(null);
   const count = images.length;
+  // Phones: the photos move by themselves (stops while the visitor swipes, see useAutoScroll).
+  useAutoScroll(trackRef, { enabled: count > 1, interval: 4000 });
 
   const onScroll = () => {
     const track = trackRef.current;

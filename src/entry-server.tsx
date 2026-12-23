@@ -88,6 +88,28 @@ async function prefetch(queryClient: QueryClient, url: string) {
   else if (section === "blog") await queryClient.prefetchQuery(publishedArticlesQueryOptions(lang));
 }
 
+/**
+ * Long descriptions are only shown on the property page, which has its own single-property query.
+ * Lists (cards, carousels, landings, catalogue search) never render them, so they are left out of
+ * the state embedded in every page: about 200 KB less per page, with no change to the markup.
+ */
+const LIST_ONLY_HEAVY_FIELDS = ["description_longue", "description_longue_en", "description_longue_es"];
+function lightState(state: ReturnType<typeof dehydrate>) {
+  return {
+    ...state,
+    queries: state.queries.map((query) => {
+      const data = query.state.data;
+      if (query.queryKey[0] !== "biens" || !Array.isArray(data)) return query;
+      const rows = data.map((row: Record<string, unknown>) => {
+        const copy = { ...row };
+        for (const field of LIST_ONLY_HEAVY_FIELDS) delete copy[field];
+        return copy;
+      });
+      return { ...query, state: { ...query.state, data: rows } };
+    }),
+  };
+}
+
 export async function render(url: string) {
   const queryClient = createQueryClient();
   await prefetch(queryClient, url);
@@ -106,7 +128,7 @@ export async function render(url: string) {
   const head = helmet
     ? [helmet.title, helmet.meta, helmet.link, helmet.script].map((part) => part.toString()).join("")
     : "";
-  const state = JSON.stringify(dehydrate(queryClient)).replace(/</g, "\\u003c");
+  const state = JSON.stringify(lightState(dehydrate(queryClient))).replace(/</g, "\\u003c");
 
   return {
     html,

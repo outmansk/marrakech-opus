@@ -32,6 +32,12 @@ import PhotoGallery from "@/components/property/PhotoGallery";
 import SimilarProperties from "@/components/property/SimilarProperties";
 import { AmenitiesGrid, DescriptionSections, LocationBlock, Reassurance, RentalTerms, SpecsGrid } from "@/components/property/PropertySections";
 
+const OFFER_SERVICES: { service: BienService; unit: "MON" | "DAY" | null }[] = [
+  { service: "location-longue-duree", unit: "MON" },
+  { service: "sous-location", unit: "MON" },
+  { service: "location-courte-duree", unit: "DAY" },
+  { service: "vente", unit: null },
+];
 const WHATSAPP_BUTTON = "bg-[#128C7E] text-white hover:bg-[#0f7a6e]";
 
 const PropertyDetail = () => {
@@ -101,12 +107,26 @@ const PropertyDetail = () => {
     `Hola, me interesa este inmueble: ${text.titre} (Ref. ${property.reference})${intentSuffix}${originSuffix}`,
   ))}`;
 
-  // Prix de l'offre (priorité à la vente, puis location)
-  const offerPrice = property.prix_vente || property.prix_location_longue || property.prix_location_courte || property.prix || 0;
   // One address per property: old /bien/<id> links move to the readable one.
   const canonicalPath = lp(propertyPath(property));
   if (pathname !== canonicalPath) return <Navigate to={`${canonicalPath}${search}${hash}`} replace />;
   const propertyUrl = `${BASE_URL}${canonicalPath}`;
+  // One Offer per priced service (rent first, as on the page): rents are per month, short stays per night.
+  const currency = property.devise || "MAD";
+  const offers = OFFER_SERVICES.flatMap(({ service, unit }) => {
+    const price = priceForService(property, service);
+    if (!price) return [];
+    return [{
+      "@type": "Offer",
+      "businessFunction": `http://purl.org/goodrelations/v1#${unit ? "LeaseOut" : "Sell"}`,
+      "price": price,
+      "priceCurrency": currency,
+      ...(unit && { "priceSpecification": { "@type": "UnitPriceSpecification", "price": price, "priceCurrency": currency, "unitCode": unit } }),
+      "availability": unavailable ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
+      "url": propertyUrl,
+      "seller": { "@type": "RealEstateAgent", "name": "Live In Marrakech", "url": "https://liveinmarrakech.com" },
+    }];
+  });
 
   // Construction du JSON-LD RealEstateListing pour les LLMs (GEO) et Google
   const jsonLd: Record<string, unknown> = {
@@ -134,30 +154,19 @@ const PropertyDetail = () => {
     }),
     ...(property.chambres != null && { "numberOfRooms": property.chambres }),
     ...(property.salles_de_bain != null && { "numberOfBathroomsTotal": property.salles_de_bain }),
-    ...((property.surface_habitable || property.surface_terrain) && {
-      "floorSize": {
-        "@type": "QuantitativeValue",
-        "value": property.surface_habitable || property.surface_terrain,
-        "unitCode": "MTK"
-      }
+    // floorSize is the living area only; the plot is a separate property (never one for the other).
+    ...(property.surface_habitable && {
+      "floorSize": { "@type": "QuantitativeValue", "value": property.surface_habitable, "unitCode": "MTK" }
+    }),
+    ...(property.surface_terrain && {
+      "additionalProperty": { "@type": "PropertyValue", "name": tL("Surface du terrain", "Plot size", "Superficie del terreno"), "value": property.surface_terrain, "unitCode": "MTK" }
     }),
     "amenityFeature": property.equipements?.map(eq => ({
       "@type": "LocationFeatureSpecification",
       "name": equipmentName(eq, lang),
       "value": true
     })) || [],
-    "offers": {
-      "@type": "Offer",
-      "priceCurrency": property.devise || "MAD",
-      "price": offerPrice,
-      "availability": unavailable ? "https://schema.org/SoldOut" : "https://schema.org/InStock",
-      "url": propertyUrl,
-      "seller": {
-        "@type": "RealEstateAgent",
-        "name": "Live In Marrakech",
-        "url": "https://liveinmarrakech.com"
-      }
-    }
+    ...(offers.length > 0 && { "offers": offers.length === 1 ? offers[0] : offers }),
   };
 
   const crumbs = [

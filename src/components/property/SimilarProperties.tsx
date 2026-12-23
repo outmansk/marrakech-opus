@@ -4,6 +4,7 @@ import { ArrowRight } from "lucide-react";
 import type { Bien } from "@/types/property";
 import type { Lang } from "@/i18n/routing";
 import PropertyCard from "@/components/PropertyCard";
+import SwipeRow from "@/components/SwipeRow";
 import { propertiesQueryOptions } from "@/hooks/useBiens";
 import { useLocalizedText } from "@/hooks/useLocalizedText";
 import { SIMILAR_QUERY, similarTo } from "@/lib/propertyDetail";
@@ -22,9 +23,9 @@ export default function SimilarProperties({ property, lang }: { property: Bien; 
     <section>
       <SectionHeading title={tL("Biens similaires", "Similar properties", "Inmuebles similares")} />
       {similar.length > 0 && (
-        <div className="mb-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <SwipeRow label={tL("Biens similaires", "Similar properties", "Inmuebles similares")} bleed="4" columns="xl-3" className="mb-4">
           {similar.map((other) => <PropertyCard key={other.id} property={other} />)}
-        </div>
+        </SwipeRow>
       )}
       {landings.length > 0 && (
         <div className="flex flex-wrap gap-2.5">

@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import HeroSlideshow from "@/components/HeroSlideshow";
 import PropertiesCarousel from "@/components/PropertiesCarousel";
 import RecentDeals from "@/components/RecentDeals";
+import HomeAreas from "@/components/HomeAreas";
 import AfterSignature from "@/components/AfterSignature";
 import servicesImage from "@/assets/slide1.webp";
 import approachImage from "@/assets/slide4.webp";
@@ -147,7 +148,8 @@ const Index = () => {
               <p className={`${eyebrowClass} text-[#f0c9b8]`}>{tL("Explorer Marrakech", "Explore Marrakech", "Explorar Marrakech")}</p>
               <h2 className={`${sectionTitleClass} text-[#fbf8f2]`}>{tL("Chaque quartier, une autre façon de vivre la ville.", "Every neighborhood, another way to experience the city.", "Cada barrio, otra forma de vivir la ciudad.")}</h2>
             </div>
-            <ul className="flex max-w-[980px] flex-wrap gap-2 lg:gap-3">
+            <HomeAreas />
+            <ul aria-label={tL("Tous les quartiers", "All neighborhoods", "Todos los barrios")} className="flex max-w-[980px] flex-wrap gap-2 lg:gap-3">
               {QUARTIERS.map((quartier) => (
                 <li key={quartier}>
                   <Link

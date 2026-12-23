@@ -6,6 +6,7 @@ import PropertyCard from "@/components/PropertyCard";
 import { CAROUSEL_QUERY, publicOrder } from "@/lib/propertyDeals";
 import { isUnavailable } from "@/lib/propertyServices";
 import { useProperties } from "@/hooks/useBiens";
+import { useAutoScroll } from "@/hooks/useAutoScroll";
 import { useLocalizedText } from "@/hooks/useLocalizedText";
 import { useLocalePath } from "@/hooks/useLocalePath";
 import { getServices } from "@/lib/propertyServices";
@@ -13,6 +14,7 @@ import { getServices } from "@/lib/propertyServices";
 type ServiceFilter = "all" | "sale" | "rent";
 
 const SLIDE_GAP = 14;
+const MAX_SHOWN = 9;
 const DEFAULT_FILTERS = { svc: "all" as ServiceFilter, type: "all", loc: "all" };
 
 const locationOf = (property: Bien) => property.quartier || "Marrakech";
@@ -43,7 +45,10 @@ const PropertiesCarousel = () => {
   );
 
   const total = visible.length;
-  const current = Math.min(slide, Math.max(0, total - 1));
+  // Accueil léger : on n'affiche qu'une sélection, le catalogue a tout le reste.
+  const shown = useMemo(() => visible.slice(0, MAX_SHOWN), [visible]);
+  const shownCount = shown.length;
+  const current = Math.min(slide, Math.max(0, shownCount - 1));
   const isFiltered = filters.svc !== "all" || filters.type !== "all" || filters.loc !== "all";
   const activeType = filters.svc === "sale" ? "vente" : filters.svc === "rent" ? "location-longue-duree" : undefined;
 
@@ -75,10 +80,12 @@ const PropertiesCarousel = () => {
   const go = (delta: number) => {
     const step = stepWidth();
     if (!trackRef.current || !step) return;
-    const next = Math.max(0, Math.min(total - 1, current + delta));
+    const next = Math.max(0, Math.min(shownCount - 1, current + delta));
     trackRef.current.scrollTo({ left: next * step, behavior: "smooth" });
     setSlide(next);
   };
+
+  useAutoScroll(trackRef, { enabled: !loading && shownCount > 1 });
 
   const pad = (n: number) => String(n).padStart(2, "0");
   const serviceOptions: { value: ServiceFilter; label: string }[] = [
@@ -152,7 +159,7 @@ const PropertiesCarousel = () => {
               </div>
               <div className="flex min-h-11 flex-auto items-center justify-end gap-4">
                 <p aria-live="polite" className="mr-auto text-sm leading-[1.3] text-[#655f56]">
-                  <span className="font-medium text-[#211f1b]">{total}</span> {total > 1 ? tL("biens", "properties", "propiedades") : tL("bien", "property", "propiedad")}
+                  {total > shownCount && <>{shownCount} {tL("sur", "of", "de")} </>}<span className="font-medium text-[#211f1b]">{total}</span> {total > 1 ? tL("biens", "properties", "propiedades") : tL("bien", "property", "propiedad")}
                 </p>
                 {isFiltered && (
                   <button type="button" onClick={clear} className="min-h-11 text-sm font-medium leading-none text-[#a4573e] underline decoration-1 underline-offset-[5px] hover:text-[#211f1b]">
@@ -172,26 +179,27 @@ const PropertiesCarousel = () => {
               </div>
             ) : (
               <>
-                {/* Mobile: swipe carousel */}
-                <div role="region" aria-roledescription="carrousel" aria-label={tL("Biens sélectionnés", "Selected properties", "Propiedades seleccionadas")} className="flex flex-col gap-[18px] md:hidden">
+                {/* Une seule liste : glissée au doigt sur mobile, grille à partir de la tablette (chaque bien n'est rendu qu'une fois). */}
+                <div role="region" aria-roledescription="carrousel" aria-label={tL("Biens sélectionnés", "Selected properties", "Propiedades seleccionadas")} className="flex flex-col gap-[18px]">
                   <div
                     ref={trackRef}
                     onScroll={onScroll}
-                    className="-mx-[var(--gutter)] flex snap-x snap-mandatory items-stretch gap-3.5 overflow-x-auto overscroll-x-contain px-[var(--gutter)] pb-0.5 scroll-pl-[var(--gutter)] scrollbar-hide"
+                    role="list"
+                    className="-mx-[var(--gutter)] flex snap-x snap-mandatory items-stretch gap-3.5 overflow-x-auto overscroll-x-contain px-[var(--gutter)] pb-0.5 scroll-pl-[var(--gutter)] scrollbar-hide md:mx-0 md:grid md:grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] md:gap-[clamp(22px,2.2vw,32px)] md:overflow-visible md:px-0 md:pb-0"
                   >
-                    {visible.map((property, index) => (
-                      <div key={property.id} role="group" aria-roledescription="diapositive" aria-label={`${index + 1} ${tL("sur", "of", "de")} ${total}`} className="flex min-w-0 flex-[0_0_calc(100%-22px)] snap-start">
+                    {shown.map((property, index) => (
+                      <div key={property.id} role="listitem" aria-label={`${index + 1} ${tL("sur", "of", "de")} ${shownCount}`} className="flex min-w-0 flex-[0_0_calc(100%-22px)] snap-start md:flex-auto">
                         <PropertyCard property={property} activeType={activeType} />
                       </div>
                     ))}
                   </div>
-                  <div className="flex items-center gap-4">
+                  <div className="flex items-center gap-4 md:hidden">
                     <div className="flex min-w-0 flex-1 flex-col gap-2.5">
                       <div aria-hidden="true" className="flex gap-1">
-                        {visible.map((property, index) => <span key={property.id} className={`h-0.5 flex-1 transition-colors duration-200 ${index === current ? "bg-[#a4573e]" : "bg-[#ddd2c2]"}`} />)}
+                        {shown.map((property, index) => <span key={property.id} className={`h-0.5 flex-1 transition-colors duration-200 ${index === current ? "bg-[#a4573e]" : "bg-[#ddd2c2]"}`} />)}
                       </div>
                       <p className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] leading-[1.3] text-[#655f56]">
-                        <span className="font-medium text-[#211f1b]">{pad(current + 1)} / {pad(total)}</span>
+                        <span className="font-medium text-[#211f1b]">{pad(current + 1)} / {pad(shownCount)}</span>
                         <span>{tL("Glissez pour voir les autres biens", "Swipe to see more properties", "Desliza para ver más propiedades")}</span>
                       </p>
                     </div>
@@ -199,20 +207,11 @@ const PropertiesCarousel = () => {
                       <button type="button" aria-label={tL("Bien précédent", "Previous property", "Propiedad anterior")} onClick={() => go(-1)} disabled={current === 0} className="flex h-12 w-12 items-center justify-center rounded-none border border-[#211f1b] bg-transparent text-[#211f1b] hover:bg-[#211f1b] hover:text-[#fbf8f2] disabled:pointer-events-none disabled:opacity-35">
                         <ChevronLeft size={20} strokeWidth={1.5} aria-hidden="true" />
                       </button>
-                      <button type="button" aria-label={tL("Bien suivant", "Next property", "Propiedad siguiente")} onClick={() => go(1)} disabled={current >= total - 1} className="flex h-12 w-12 items-center justify-center rounded-none border border-[#211f1b] bg-[#211f1b] text-[#fbf8f2] hover:border-[#a4573e] hover:bg-[#a4573e] hover:text-white disabled:pointer-events-none disabled:opacity-35">
+                      <button type="button" aria-label={tL("Bien suivant", "Next property", "Propiedad siguiente")} onClick={() => go(1)} disabled={current >= shownCount - 1} className="flex h-12 w-12 items-center justify-center rounded-none border border-[#211f1b] bg-[#211f1b] text-[#fbf8f2] hover:border-[#a4573e] hover:bg-[#a4573e] hover:text-white disabled:pointer-events-none disabled:opacity-35">
                         <ChevronRight size={20} strokeWidth={1.5} aria-hidden="true" />
                       </button>
                     </div>
                   </div>
-                </div>
-
-                {/* Tablet & desktop: grid */}
-                <div role="list" className="hidden grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] gap-[clamp(22px,2.2vw,32px)] md:grid">
-                  {visible.map((property) => (
-                    <div key={property.id} role="listitem" className="flex min-w-0">
-                      <PropertyCard property={property} activeType={activeType} />
-                    </div>
-                  ))}
                 </div>
               </>
             )}
