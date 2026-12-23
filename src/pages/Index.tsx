@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Check, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Building2, Check, FileSignature, FileText, MessageCircle, ShieldCheck, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import HeroSlideshow from "@/components/HeroSlideshow";
@@ -186,6 +186,81 @@ const Index = () => {
                 </div>
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* Solution pour agences */}
+        <section className="border-t border-[#e3d9ca] bg-[#ede5d8] px-5 py-16 lg:px-0 lg:py-[112px]">
+          <div className="mx-auto grid max-w-[1312px] gap-10 lg:grid-cols-[6fr_6fr] lg:items-center lg:gap-16 lg:px-16">
+            <Reveal direction="left">
+              <div className="flex flex-col gap-5 lg:gap-6">
+                <p className={`${eyebrowClass} text-[#a4573e]`}>
+                  {tL("Pour les agences immobilières", "For real estate agencies", "Para inmobiliarias")}
+                </p>
+                <h2 className="text-[34px] font-normal leading-[1.05] tracking-[-0.02em] text-[#211f1b] lg:text-[48px] lg:leading-[1.04]">
+                  {tL(
+                    "Le système qui fait tourner notre agence, disponible pour la vôtre.",
+                    "The system that runs our agency, available for yours.",
+                    "El sistema que hace funcionar nuestra agencia, disponible para la suya.",
+                  )}
+                </h2>
+                <p className="max-w-[540px] text-[15px] leading-[1.75] text-[#4f4a43] lg:text-base lg:leading-[1.8]">
+                  {tL(
+                    "Biens, clients, visites, contrats et site trilingue dans un seul outil pensé pour travailler depuis votre téléphone. Nous l’utilisons chaque jour chez Live In Marrakech.",
+                    "Properties, clients, viewings, contracts and a three-language website in one tool designed to run from your phone. We use it every day at Live In Marrakech.",
+                    "Inmuebles, clientes, visitas, contratos y web trilingüe en una sola herramienta pensada para trabajar desde el móvil. La usamos cada día en Live In Marrakech.",
+                  )}
+                </p>
+                <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:flex-wrap">
+                  <Link
+                    to={lp("/solution-agences")}
+                    className="flex min-h-14 items-center justify-between gap-3.5 bg-[#211f1b] px-6 text-xs font-medium uppercase leading-none tracking-[0.16em] text-[#fbf8f2] transition-colors duration-200 hover:bg-[#a4573e] sm:justify-start"
+                  >
+                    {tL("Découvrir la solution", "Explore the solution", "Descubrir la solución")}
+                    <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
+                  </Link>
+                  <Link
+                    to={`${lp("/contact")}?sujet=solution-agences`}
+                    className="flex min-h-14 items-center justify-center gap-3 border border-[#211f1b]/30 px-6 text-xs font-medium uppercase leading-none tracking-[0.16em] text-[#211f1b] transition-colors duration-200 hover:border-[#211f1b] hover:bg-[#211f1b] hover:text-[#fbf8f2]"
+                  >
+                    {tL("Demander une démo", "Request a demo", "Pedir una demo")}
+                  </Link>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal direction="right">
+              <ul className="grid gap-px overflow-hidden border border-[#d8cbb6] bg-[#d8cbb6] sm:grid-cols-2">
+                {[
+                  {
+                    icon: Building2,
+                    title: tL("Biens & site SEO", "Listings & SEO site", "Inmuebles y web SEO"),
+                    text: tL("Fiches multi-services, photos optimisées et pages trilingues.", "Multi-service listings, optimised photos and 3-language pages.", "Fichas multiservicio, fotos optimizadas y páginas trilingües."),
+                  },
+                  {
+                    icon: Users,
+                    title: tL("CRM, visites & agenda", "CRM, viewings & diary", "CRM, visitas y agenda"),
+                    text: tL("Suivi des clients, demandes du site et relances en un seul endroit.", "Client tracking, site leads and follow-ups in one place.", "Seguimiento de clientes, solicitudes y recordatorios en un lugar."),
+                  },
+                  {
+                    icon: FileSignature,
+                    title: tL("Bons de visite digitaux", "Digital viewing vouchers", "Bonos de visita digitales"),
+                    text: tL("Lien WhatsApp, signature au doigt sur mobile et PDF horodaté.", "WhatsApp link, finger signature on mobile and timestamped PDF.", "Enlace por WhatsApp, firma con el dedo en el móvil y PDF fechado."),
+                  },
+                  {
+                    icon: FileText,
+                    title: tL("Contrats FR/AR & réseaux", "FR/AR contracts & social", "Contratos FR/AR y redes"),
+                    text: tL("Baux prêts à imprimer et suivi des publications qui ramènent des clients.", "Print-ready leases and tracking of posts that bring clients.", "Contratos listos para imprimir y seguimiento de publicaciones."),
+                  },
+                ].map(({ icon: Icon, title, text }) => (
+                  <li key={title} className="flex flex-col gap-3 bg-[#fbf8f2] p-6">
+                    <Icon size={22} strokeWidth={1.4} className="text-[#a4573e]" aria-hidden="true" />
+                    <h3 className="font-serif text-[22px] font-medium leading-tight text-[#211f1b]">{title}</h3>
+                    <p className="text-[13px] leading-[1.65] text-[#4f4a43]">{text}</p>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
 
