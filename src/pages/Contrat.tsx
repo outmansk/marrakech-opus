@@ -196,7 +196,7 @@ function Signed({ contrat, justSigned }: { contrat: ContratPublic; justSigned: b
         <p className="m-0 text-sm text-success-foreground">
           {complet
             ? `Finalisé le ${formatContratSigneLe(contrat.signe_le!)} (heure de Marrakech). Téléchargez et conservez votre exemplaire.`
-            : `Le contrat sera complet quand ${autre ? `${autre.role === "proprietaire" ? "le propriétaire" : "le locataire"} (${autre.nom_prevu})` : "l’autre partie"} aura signé. Revenez sur ce même lien pour télécharger le PDF.`}
+            : `Le contrat sera complet quand ${autre ? `${autre.nom_prevu} (${ROLE_COURT[autre.role]})` : "l’autre partie"} aura signé. Revenez sur ce même lien pour télécharger le PDF.`}
         </p>
       </section>
       {complet && <PdfButton contrat={contrat} />}

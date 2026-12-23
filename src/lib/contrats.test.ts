@@ -80,6 +80,15 @@ describe("contrats : mise en forme du texte", () => {
     expect(isHeading("M. ET MME DUPONT, DEMEURANT À MARRAKECH,")).toBe(false);
   });
 
+  it("repère les titres numérotés sans confondre les montants ni les phrases", () => {
+    for (const t of ["1. Maison louée et entretien", "4. Premier versement et utilisation du dépôt de garantie", "1.2 Loyer", "1.2. Loyer", "3 - Charges", "12 – Fin du bail", "4) Durée", "IV. Fin du bail"]) {
+      expect(isHeading(t), t).toBe(true);
+    }
+    for (const t of ["1 500 € (mille cinq cents euros)", "1. Un lit dans chaque chambre.", "2026. Les parties conviennent", "3 chambres et une terrasse", "1. La locataire paie :"]) {
+      expect(isHeading(t), t).toBe(false);
+    }
+  });
+
   it("découpe en titres et paragraphes en gardant les retours à la ligne", () => {
     const blocs = parseContratTexte(TEXTE.replace(/\n/g, "\r\n"));
     expect(blocs.slice(0, 4)).toEqual([

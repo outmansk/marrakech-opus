@@ -43,7 +43,8 @@ export const CONTRAT_PATH = "/contrat";
 /** Jeton de lien : 16 caractères, alphabet sans 0/o/1/l (80 bits aléatoires). */
 export const JETON_CONTRAT_RE = /^[a-z2-9]{16}$/;
 
-export const ROLE_LABELS: Record<ContratRole, string> = { proprietaire: "Le propriétaire (bailleur)", locataire: "Le locataire" };
+// Libellés épicènes : la partie peut être un homme, une femme, une société.
+export const ROLE_LABELS: Record<ContratRole, string> = { proprietaire: "Propriétaire", locataire: "Locataire" };
 export const ROLE_COURT: Record<ContratRole, string> = { proprietaire: "propriétaire", locataire: "locataire" };
 
 export const TEXTE_ACCEPTATION = "J’ai lu l’intégralité du contrat ci-dessus et j’en accepte toutes les conditions.";
@@ -97,11 +98,15 @@ export function formatUtc(iso: string) {
 
 export type ContratBloc = { type: "titre" | "paragraphe"; text: string };
 
-/** Ligne courte qui ressemble à un titre : « ARTICLE 3 : Loyer », « CONDITIONS PARTICULIÈRES ». */
+/** Titre numéroté : « 1. Objet », « 1.2 Loyer », « 3 - Charges », « 4) Durée », « IV. Fin du bail » (pas « 1 500 € … »). */
+const NUMBERED_HEADING = /^(?:\d{1,2}(?:\.\d{1,2})*\.|\d{1,2}(?:\.\d{1,2})+|\d{1,2}\s*[)–-]|[IVX]{1,5}\s*[.)–-])\s+\S/;
+
+/** Ligne courte qui ressemble à un titre : « ARTICLE 3 : Loyer », « 2. Durée du bail », « CONDITIONS PARTICULIÈRES ». */
 export function isHeading(line: string) {
   const t = line.trim();
   if (!t || t.length > 90) return false;
   if (/^(article|chapitre|titre|section|annexe)\s+[\divxlc]+\b/i.test(t)) return true;
+  if (NUMBERED_HEADING.test(t) && !/[.;:,]$/.test(t)) return true;
   const letters = t.replace(/[^A-Za-zÀ-ÖØ-öø-ÿŒœ]/g, "");
   return letters.length >= 4 && letters === letters.toUpperCase() && !/[.;,]$/.test(t);
 }
