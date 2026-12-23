@@ -51,6 +51,10 @@
       "destination": "/spa"
     },
     {
+      "source": "/contrat/:jeton",
+      "destination": "/spa"
+    },
+    {
       "source": "/bien/:slug",
       "destination": "/spa"
     },
