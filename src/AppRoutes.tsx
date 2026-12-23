@@ -45,6 +45,8 @@ const AdminReseauxGroupes = lazy(() => import("./pages/admin/AdminReseauxGroupes
 const AdminBonsVisite = lazy(() => import("./pages/admin/AdminBonsVisite"));
 // Page de signature d'un bon de visite (lien secret, français, jamais pré-rendue).
 const BonVisite = lazy(() => import("./pages/BonVisite"));
+// Page de signature d'un contrat de location (lien secret par signataire, français, jamais pré-rendue).
+const Contrat = lazy(() => import("./pages/Contrat"));
 const ProtectedRoute = lazy(() => import("./components/ProtectedRoute"));
 
 const useIsomorphicLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
@@ -100,6 +102,9 @@ export default function AppRoutes({ pages }: { pages: PublicPages }) {
           {/* ── Bon de visite à signer (lien envoyé à la cliente) ─── */}
           <Route path="/bon/:jeton" element={<BonVisite />} />
           <Route path="/bon-visite/:jeton" element={<BonVisite />} />
+
+          {/* ── Contrat de location à signer (un lien par signataire) ─── */}
+          <Route path="/contrat/:jeton" element={<Contrat />} />
 
           {/* ── Admin (login public) ─────────────────────────────── */}
           <Route path="/manage-xk92p/login" element={<AdminLogin />} />

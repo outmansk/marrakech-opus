@@ -491,6 +491,44 @@ export type Database = {
         }
         Relationships: []
       }
+      contrats: {
+        Row: {
+          id: string
+          numero: number
+          titre: string
+          texte: string
+          empreinte_texte: string
+          statut: string
+          expire_le: string
+          signe_le: string | null
+          empreinte_finale: string | null
+          created_at: string
+        }
+        Insert: { [_ in never]: never }
+        Update: { [_ in never]: never }
+        Relationships: []
+      }
+      contrat_signataires: {
+        Row: {
+          id: string
+          contrat_id: string
+          role: string
+          jeton: string
+          nom_prevu: string
+          telephone: string | null
+          nom: string | null
+          piece_identite: string | null
+          signature: string | null
+          signe_le: string | null
+          user_agent: string | null
+          ip: string | null
+          empreinte: string | null
+          created_at: string
+        }
+        Insert: { [_ in never]: never }
+        Update: { [_ in never]: never }
+        Relationships: []
+      }
       social_account_alerts: {
         Row: {
           id: string
@@ -787,6 +825,21 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      contrat_public: {
+        Args: { p_jeton: string }
+        Returns: Json
+      }
+      signer_contrat: {
+        Args: {
+          p_jeton: string
+          p_nom: string
+          p_piece_identite: string
+          p_accepte: boolean
+          p_empreinte_texte: string
+          p_signature: string | null
+        }
+        Returns: Json
+      }
       bon_visite_public: {
         Args: { p_jeton: string }
         Returns: {
