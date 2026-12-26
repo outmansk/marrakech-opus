@@ -197,7 +197,7 @@ const AFTERCARE = [
   'Included in the agency fee; overseeing a large project may be charged separately, agreed in advance.',
 ];
 const CONTACT = { phone: '+212 6 05 38 70 41', email: 'contact@liveinmarrakech.com' };
-const TYPE_NAMES = { villa: 'villas', appartement: 'apartments', riad: 'riads', maison: 'houses', terrain: 'land' };
+const TYPE_NAMES = { villa: 'villas', appartement: 'apartments', riad: 'riads', maison: 'houses', terrain: 'land', bureau: 'offices' };
 const SERVICE_NAMES = {
   vente: 'sale',
   'location-longue-duree': 'long-term rental',

@@ -25,7 +25,7 @@ const num = z.number().nullable().optional();
 const bienSchema = z.object({
   titre: z.string().trim().min(1, "Indiquez le titre du bien.").transform(clean),
   reference: z.string().optional().transform((v) => (v ? clean(v) : v)),
-  type: z.enum(["villa", "appartement", "riad", "maison", "terrain"]),
+  type: z.enum(["villa", "appartement", "riad", "maison", "terrain", "bureau"]),
   services: z.array(z.enum(["location-longue-duree", "location-courte-duree", "vente", "sous-location"])).min(1, "Choisissez au moins un service."),
   statut: z.enum(["publie", "brouillon", "vendu-loue"]).default("brouillon"),
   prix_vente: num,

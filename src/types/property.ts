@@ -36,12 +36,12 @@ export interface VisitRequest {
 }
 
 // ─── Bien (nouvelle table properties_v2) ─────────────────────────────────────
-export type BienType = 'villa' | 'appartement' | 'riad' | 'maison' | 'terrain';
+export type BienType = 'villa' | 'appartement' | 'riad' | 'maison' | 'terrain' | 'bureau';
 export type BienService = 'location-longue-duree' | 'location-courte-duree' | 'vente' | 'sous-location';
 export type BienStatut = 'publie' | 'brouillon' | 'vendu-loue';
 export type BienDevise = 'MAD' | 'EUR';
 
-export const BIEN_TYPES: BienType[] = ['villa', 'appartement', 'riad', 'maison', 'terrain'];
+export const BIEN_TYPES: BienType[] = ['villa', 'appartement', 'riad', 'maison', 'terrain', 'bureau'];
 export const BIEN_SERVICES: BienService[] = ['location-longue-duree', 'location-courte-duree', 'vente', 'sous-location'];
 export const BIEN_STATUTS: BienStatut[] = ['publie', 'brouillon', 'vendu-loue'];
 export const BIEN_DEVISES: BienDevise[] = ['MAD', 'EUR'];

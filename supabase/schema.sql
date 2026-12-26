@@ -54,7 +54,7 @@ $$;
 CREATE TABLE public.properties_v2 (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   titre TEXT NOT NULL,
-  type TEXT NOT NULL CHECK (type IN ('villa', 'appartement', 'riad', 'maison', 'terrain')),
+  type TEXT NOT NULL CHECK (type IN ('villa', 'appartement', 'riad', 'maison', 'terrain', 'bureau')),
   service TEXT,
   services TEXT[] NOT NULL DEFAULT '{}',
   prix NUMERIC,
@@ -1868,5 +1868,15 @@ GRANT EXECUTE ON FUNCTION public.contrat_document(TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.signer_contrat(TEXT, TEXT, TEXT, BOOLEAN, TEXT, TEXT) TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.contrat_suivi(TEXT) TO anon, authenticated;
 
+NOTIFY pgrst, 'reload schema';
+COMMIT;
+
+
+-- ─── 2026-12-26 : type Bureau ───
+-- Ajouter le type Bureau sans modifier les données ni les droits d'accès.
+BEGIN;
+ALTER TABLE public.properties_v2 DROP CONSTRAINT IF EXISTS properties_v2_type_check;
+ALTER TABLE public.properties_v2 ADD CONSTRAINT properties_v2_type_check
+  CHECK (type IN ('villa', 'appartement', 'riad', 'maison', 'terrain', 'bureau'));
 NOTIFY pgrst, 'reload schema';
 COMMIT;

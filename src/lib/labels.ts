@@ -32,6 +32,7 @@ export const TYPE_LABELS: Record<BienType, string> = {
   riad: "Riad",
   maison: "Maison",
   terrain: "Terrain",
+  bureau: "Bureau",
 };
 
 export type VisitStatus = "pending" | "confirmed" | "cancelled";

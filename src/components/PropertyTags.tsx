@@ -1,4 +1,4 @@
-import { MapPin, Bed, Bath, Maximize, Car, Waves, TreePine, Armchair, Camera, Sparkles, Home, Building2, Building, LandPlot, Castle } from "lucide-react";
+import { MapPin, Bed, Bath, Maximize, Car, Waves, TreePine, Armchair, Camera, Sparkles, Home, Building2, Building, LandPlot, Castle, BriefcaseBusiness } from "lucide-react";
 import type { BienService, BienType } from "@/types/property";
 import { useTranslation } from "react-i18next";
 import { useLocalePath } from "@/hooks/useLocalePath";
@@ -23,6 +23,7 @@ const TYPE_STYLES: Record<BienType, { bg: string; text: string; icon: typeof Hom
   'appartement':  { bg: 'bg-blue-800/12',   text: 'text-blue-800',   icon: Building2 },
   'maison':       { bg: 'bg-teal-800/12',   text: 'text-teal-800',   icon: Building },
   'terrain':      { bg: 'bg-yellow-800/12', text: 'text-yellow-800', icon: LandPlot },
+  'bureau':       { bg: 'bg-slate-800/12', text: 'text-slate-800', icon: BriefcaseBusiness },
 };
 
 /* ── Icônes pour équipements clés ─────────────────────────────────────────── */

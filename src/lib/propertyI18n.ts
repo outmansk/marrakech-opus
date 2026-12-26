@@ -54,6 +54,7 @@ export const TYPE_NAMES: Record<BienType, Record<Lang, [string, string]>> = {
   riad: { fr: ["Riad", "Riads"], en: ["Riad", "Riads"], es: ["Riad", "Riads"] },
   maison: { fr: ["Maison", "Maisons"], en: ["House", "Houses"], es: ["Casa", "Casas"] },
   terrain: { fr: ["Terrain", "Terrains"], en: ["Land", "Land"], es: ["Terreno", "Terrenos"] },
+  bureau: { fr: ["Bureau", "Bureaux"], en: ["Office", "Offices"], es: ["Oficina", "Oficinas"] },
 };
 export const typeName = (type: BienType, lang: Lang) => TYPE_NAMES[type]?.[lang][0] ?? type;
 
