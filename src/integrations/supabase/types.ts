@@ -14,6 +14,36 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_commands: {
+        Row: {
+          id: string
+          created_by: string
+          task_code: string
+          property_id: string | null
+          property_label: string | null
+          instructions: string
+          mode: "prepare" | "execute"
+          status: "queued" | "running" | "needs_attention" | "done" | "failed" | "cancelled"
+          result: string
+          created_at: string
+          updated_at: string
+          started_at: string | null
+          completed_at: string | null
+        }
+        Insert: {
+          id?: string
+          task_code: string
+          property_id?: string | null
+          property_label?: string | null
+          instructions?: string
+          mode?: "prepare" | "execute"
+        }
+        Update: {
+          status?: "queued" | "running" | "needs_attention" | "done" | "failed" | "cancelled"
+          result?: string
+        }
+        Relationships: []
+      }
       articles: {
         Row: {
           category: string
