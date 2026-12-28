@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import type { Session } from "@supabase/supabase-js";
 import {
+  Bot,
   Building2,
   CalendarCheck,
   CalendarClock,
@@ -94,6 +95,7 @@ export default function AdminLayout() {
 
   const nav: NavItem[] = [
     { path: `${BASE}/dashboard`, label: "Tableau de bord", short: "Accueil", icon: LayoutDashboard },
+    { path: `${BASE}/commandes-ia`, label: "Commandes IA", short: "IA", icon: Bot },
     { path: `${BASE}/agenda`, label: "Agenda & contacts", short: "Agenda", icon: CalendarClock, count: counts?.tasksDue },
     { path: `${BASE}/biens`, label: "Biens", short: "Biens", icon: Building2 },
     { path: `${BASE}/reseaux`, label: "Réseaux sociaux", short: "Réseaux", icon: Megaphone, count: counts?.socialPending },

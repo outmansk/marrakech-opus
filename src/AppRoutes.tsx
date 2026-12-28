@@ -37,6 +37,7 @@ const AdminBlog = lazy(() => import("./pages/admin/AdminBlog"));
 const AdminVisites = lazy(() => import("./pages/admin/AdminVisites"));
 const AdminClients = lazy(() => import("./pages/admin/AdminClients"));
 const AdminDocuments = lazy(() => import("./pages/admin/AdminDocuments"));
+const AdminAICommands = lazy(() => import("./pages/admin/AdminAICommands"));
 const AdminAgenda = lazy(() => import("./pages/admin/AdminAgenda"));
 const AdminMessages = lazy(() => import("./pages/admin/AdminMessages"));
 const AdminReseaux = lazy(() => import("./pages/admin/AdminReseaux"));
@@ -130,6 +131,7 @@ export default function AppRoutes({ pages }: { pages: PublicPages }) {
             <Route path="documents" element={<AdminDocuments />} />
             <Route path="bons-visite" element={<AdminBonsVisite />} />
             <Route path="agenda" element={<AdminAgenda />} />
+            <Route path="commandes-ia" element={<AdminAICommands />} />
             <Route path="messages" element={<AdminMessages />} />
             <Route path="reseaux" element={<AdminReseaux />} />
             <Route path="reseaux/journal" element={<AdminReseauxJournal />} />

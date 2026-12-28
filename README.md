@@ -141,3 +141,14 @@ Les variables d'environnement doivent être configurées dans le dashboard Verce
 ## Licence
 
 Propriétaire — Tous droits réservés.
+
+### Commandes IA (admin)
+
+L’onglet **Commandes IA** permet d’enregistrer une des 19 tâches immobilières, son bien (ou sa référence), son mode et des instructions complémentaires ; il conserve le résultat et le statut.
+
+Activation (sur une nouvelle base, appliquer le schéma de base au préalable) :
+1. Exécuter `supabase/migrations/20261228_ai_commands.sql` dans le SQL Editor du projet. La migration ajoute uniquement la file privée, ses règles d'accès et son contrôle des transitions.
+2. Déployer le code et ouvrir l’onglet avec le compte administrateur qui soumettra les commandes.
+3. Connecter un worker autorisé (par exemple le Dot qui vérifie périodiquement l’onglet) et tester une commande de lecture seule. Sans worker, une commande reste en attente : le site ne lance pas un agent à lui seul.
+
+Le worker doit prendre en charge une seule commande en attente à la fois, vérifier le passage à « En cours » avant toute action, puis déposer un résultat ou demander la validation. Une commande déjà traitée n'est jamais relancée automatiquement. Aucun secret de service ni endpoint public n'est nécessaire. Les commandes appartiennent à leur auteur administrateur ; un autre compte ne peut pas les lire. Le mode « Préparer seulement » n'autorise aucune diffusion. Les dépenses, suppressions irréversibles, messages privés et autres actes nécessitant une confirmation restent soumis aux autorisations de l'utilisateur.
