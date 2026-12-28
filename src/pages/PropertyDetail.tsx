@@ -288,7 +288,7 @@ const PropertyDetail = () => {
                           {furnished ? tL("Meublé", "Furnished", "Amueblado") : tL("Vide", "Unfurnished", "Sin amueblar")}
                         </span>
                         {depositMonths === 1 ? tL("Caution : 1 mois de loyer", "Deposit: 1 month’s rent", "Fianza: 1 mes de alquiler") : tL(`Caution : ${depositMonths} mois de loyer`, `Deposit: ${depositMonths} months’ rent`, `Fianza: ${depositMonths} meses de alquiler`)}
-                        {deposit && ` (${formatPrice(deposit, property.devise, lang)}${reference === "DP-26-SALMA" ? tL(" en location familiale", " for a family rental", " para alquiler familiar") : ""})`}
+                        {deposit && ` (${formatPrice(deposit, property.devise, lang)})`}
                       </p>
                     )}
                   </div>

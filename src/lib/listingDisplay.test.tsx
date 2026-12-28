@@ -2,7 +2,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import PropertyCard from "@/components/PropertyCard";
-import { Reassurance } from "@/components/property/PropertySections";
+import { Reassurance, RentalTerms } from "@/components/property/PropertySections";
 import { zoneOf } from "@/content/zones";
 import type { Bien } from "@/types/property";
 import { isMultiPropertySale, priceForService, pricedAvailableListings, resolveListingPrice } from "./listingDisplay";
@@ -39,6 +39,17 @@ describe("listing display for the selected transaction", () => {
     expect(screen.getByRole("link", { name: "Voir le bien : Appartement Salma" })).toHaveAttribute("href", expect.stringContaining("intention=sous-location"));
     const wa = screen.getByRole("link", { name: "Se renseigner sur WhatsApp : Appartement Salma" });
     expect(decodeURIComponent(wa.getAttribute("href")!)).toMatch(/DP-26-SALMA.*Sous-location/i);
+  });
+
+  it("shows neutral rental terms and only the confirmed long-term price for Salma", () => {
+    const property = listing({ services: ["location-longue-duree"], prix: 10000 });
+    render(<MemoryRouter><PropertyCard property={property} /><RentalTerms property={property} /></MemoryRouter>);
+    expect(screen.getByRole("heading", { name: "Conditions de location" })).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: "Conditions de location familiale" })).not.toBeInTheDocument();
+    expect(within(screen.getByRole("article")).getByText(/10\s000 MAD/)).toBeInTheDocument();
+    expect(within(screen.getByRole("article")).queryByText(/15\s000 MAD/)).not.toBeInTheDocument();
+    expect(priceForService(property, "sous-location")).toBeNull();
+    expect(screen.getByText(/2 mois de loyer.*20\s000 MAD/)).toBeInTheDocument();
   });
 
   it("keeps a sublet-only listing monthly and does not display buying terms", () => {
