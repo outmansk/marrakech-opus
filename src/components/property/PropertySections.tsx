@@ -232,9 +232,7 @@ export function RentalTerms({ property }: { property: Bien }) {
     <section className="rounded-xl bg-muted/50 p-4 md:p-5">
       <h2 className="mb-3 flex items-center gap-2 font-serif text-[24px] text-foreground">
         <FileText size={20} strokeWidth={1.5} className="text-primary" aria-hidden="true" />
-        {property.reference?.trim() === "DP-26-SALMA"
-          ? tL("Conditions de location familiale", "Family rental terms", "Condiciones del alquiler familiar")
-          : tL("Conditions de location", "Rental terms", "Condiciones de alquiler")}
+        {tL("Conditions de location", "Rental terms", "Condiciones de alquiler")}
       </h2>
       <dl className="flex flex-col text-sm">
         {rows.map((row, i) => (
