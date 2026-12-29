@@ -85,7 +85,7 @@ export function rentalSections(lang: Lang) {
     }[lang],
     settleGuide: {
       fr: { label: "S’installer à Marrakech : le guide pratique", path: "/blog/s-installer-a-marrakech-expatries" },
-      en: { label: "Moving to Marrakech: the practical guide", path: "/en/blog/moving-to-marrakech-expat-guide" },
+      en: { label: "Moving to Marrakech from abroad: relocation guide", path: "/en/blog/moving-to-marrakech-expat-guide" },
       es: { label: "Mudarse a Marrakech: la guía práctica", path: "/es/blog/mudarse-a-marrakech-guia-expatriados" },
     }[lang],
     howTo: {
