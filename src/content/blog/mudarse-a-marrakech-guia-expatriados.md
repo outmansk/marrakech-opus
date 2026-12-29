@@ -10,7 +10,7 @@ excerpt: "Visado, tarjeta de residencia, vivienda, banco, sanidad, colegios: los
 image_url: /blog/s-installer-marrakech.webp
 date: 2026-10-08
 published: true
-updated: 2026-10-09
+updated: 2026-12-29
 ---
 
 **En resumen:** muchas nacionalidades, entre ellas los ciudadanos de la Unión Europea, entran en Marruecos sin visado para una estancia turística de hasta 90 días. Para quedarse más tiempo hay que solicitar una tarjeta de residencia. Lo más sencillo es empezar por **alquilar de larga duración**, que además aporta el justificante de domicilio que piden la mayoría de los trámites.
@@ -51,7 +51,7 @@ Los veranos son muy calurosos y los inviernos suaves de día pero frescos de noc
 
 El orden más sencillo: 1) encontrar una vivienda de larga duración, 2) abrir una cuenta bancaria, 3) solicitar la tarjeta de residencia, 4) matricular a los hijos en el colegio. Para el primer paso, [cuéntenos qué busca](/es/demande): le enviaremos una selección de inmuebles y organizaremos las visitas, en persona o en vídeo.
 
-*Las normas de residencia cambian: compruebe siempre la información con las autoridades marroquíes y su consulado. Última actualización: octubre de 2026.*
+*Las normas de residencia cambian: compruebe siempre la información con las autoridades marroquíes y su consulado. Información de residencia: octubre de 2026; condiciones de alquiler actualizadas en diciembre de 2026.*
 
 ## Preguntas frecuentes
 
@@ -69,4 +69,4 @@ Es lo más prudente: alquilar por un año permite conocer los barrios en el día
 
 ### ¿Qué documentos necesito para alquilar con Live In Marrakech?
 
-Basta con un pasaporte o un documento de identidad. El contrato es de un año como mínimo, y la fianza es de un mes de alquiler sin amueblar o de dos meses amueblado.
+Basta con un pasaporte o un documento de identidad. El contrato es de un año como mínimo, y la fianza y cualquier pago por adelantado dependen del inmueble y de las condiciones acordadas.

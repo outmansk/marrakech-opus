@@ -184,7 +184,7 @@ function readFileArticles() {
 // ── Confirmed rental rules (from the owner, Oct 2026) — keep in sync with the site texts ──
 const RENTAL_RULES = [
   'Long-term rental: 1-year lease minimum.',
-  'Security deposit: 2 months of rent for a furnished home, 1 month for an unfurnished one.',
+  'Security deposit and any advance rent vary by property and agreed terms; confirm the exact move-in costs on the live listing and before signing.',
   'Documents required from the tenant: passport or national ID card only.',
 ];
 // After the signature (confirmed Nov 2026) — keep in sync with src/content/aftercare.ts
@@ -283,6 +283,15 @@ ${RENTAL_RULES.map((r) => `- ${r}`).join('\n')}
 ## After the signature
 
 ${AFTERCARE.map((r) => `- ${r}`).join('\n')}
+
+## Moving to Marrakech from abroad (English-language resources)
+
+- [Moving to Marrakech: relocation guide for English-speaking expats](${SITE_URL}/en/blog/moving-to-marrakech-expat-guide)
+- [Compare areas to live in Marrakech](${SITE_URL}/en/blog/best-areas-to-live-marrakech)
+- [Current long-term rentals and monthly rents](${SITE_URL}/en/long-term-rental)
+- [Send a housing request in English](${SITE_URL}/en/demande)
+- British International Academy Marrakech (BIAM): Route de Fès, km 12. American School of Marrakesh (ASM): Route de Ouarzazate, km 9. Check each school's official admissions guidance independently.
+- For immigration requirements, consult the official authorities; the agency helps with housing, not residence permits.
 
 ## Main pages
 

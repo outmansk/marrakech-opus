@@ -149,6 +149,15 @@ const Index = () => {
               <h2 className={`${sectionTitleClass} text-[#fbf8f2]`}>{tL("Chaque quartier, une autre façon de vivre la ville.", "Every neighborhood, another way to experience the city.", "Cada barrio, otra forma de vivir la ciudad.")}</h2>
             </div>
             <HomeAreas />
+            {lang === "en" && (
+              <div className="max-w-[640px] border-t border-[#fbf8f2]/30 pt-5">
+                <h3 className="font-serif text-2xl text-[#fbf8f2] lg:text-3xl">Moving to Marrakech from abroad?</h3>
+                <p className="mt-2 text-sm leading-relaxed text-[#fbf8f2]/90 lg:text-base">Plan your move, compare neighbourhoods and schools, and find a long-term home before you arrive.</p>
+                <Link to={lp("/blog/moving-to-marrakech-expat-guide")} className="mt-4 inline-flex items-center gap-2 border-b border-[#fbf8f2]/70 pb-1 text-sm font-medium text-[#fbf8f2] hover:text-[#f0c9b8]">
+                  Read our English relocation guide <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              </div>
+            )}
             <ul aria-label={tL("Tous les quartiers", "All neighborhoods", "Todos los barrios")} className="flex max-w-[980px] flex-wrap gap-2 lg:gap-3">
               {QUARTIERS.map((quartier) => (
                 <li key={quartier}>

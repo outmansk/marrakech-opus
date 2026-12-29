@@ -10,7 +10,7 @@ excerpt: "Visa, carte de séjour, logement, banque, santé, écoles : les étape
 image_url: /blog/s-installer-marrakech.webp
 date: 2026-10-08
 published: true
-updated: 2026-10-09
+updated: 2026-12-29
 ---
 
 **En bref :** de nombreuses nationalités, dont les ressortissants de l’Union européenne, entrent au Maroc sans visa pour un séjour touristique de 90 jours maximum. Pour rester plus longtemps, il faut demander une carte de séjour. Le plus simple est de commencer par **louer à l’année**, ce qui fournit aussi le justificatif de domicile demandé pour la plupart des démarches.
@@ -51,7 +51,7 @@ Les étés sont très chauds et les hivers doux en journée mais frais la nuit. 
 
 L’ordre le plus simple : 1) trouver un logement à l’année, 2) ouvrir un compte bancaire, 3) déposer la demande de carte de séjour, 4) inscrire les enfants à l’école. Pour la première étape, [décrivez votre recherche](/demande) : nous vous envoyons une sélection de biens adaptés et organisons les visites, sur place ou en vidéo.
 
-*Les règles de séjour évoluent : vérifiez toujours les informations auprès des autorités marocaines et de votre consulat. Dernière mise à jour : octobre 2026.*
+*Les règles de séjour évoluent : vérifiez toujours les informations auprès des autorités marocaines et de votre consulat. Informations de séjour : octobre 2026 ; conditions locatives actualisées en décembre 2026.*
 
 ## Questions fréquentes
 
@@ -69,4 +69,4 @@ C’est le plus prudent : louer à l’année permet de découvrir les quartiers
 
 ### Quels documents faut-il pour louer avec Live In Marrakech ?
 
-Un passeport ou une carte d’identité suffit. Le bail est d’un an minimum, et le dépôt de garantie est d’un mois de loyer pour un logement vide ou de deux mois pour un logement meublé.
+Un passeport ou une carte d’identité suffit. Le bail est d’un an minimum, et le dépôt de garantie ainsi que les éventuelles avances de loyer dépendent du bien et des conditions convenues.
