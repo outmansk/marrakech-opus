@@ -10,7 +10,7 @@ excerpt: "Gueliz to do everything on foot, Hivernage for calm, the Medina for ch
 image_url: /blog/quartiers-marrakech.webp
 date: 2026-10-08
 published: true
-updated: 2026-11-03
+updated: 2026-12-29
 ---
 
 **In short:** to live centrally and do everything on foot, choose **Gueliz**; for calm and an upmarket setting, **Hivernage**; for historic charm, the **Medina**; for space and a garden, the **Palmeraie**, the **Fez road** or the **Ourika road**; for a recent residence with a pool on an often gentler budget, **Agdal**, **Targa** or **Chrifia**.
@@ -55,9 +55,11 @@ These roads leading out of Marrakech are lined with villas on large plots, often
 
 Ask yourself three questions: **do I need a car?** (no in Gueliz and Hivernage, yes elsewhere), **do I need a garden or a private pool?** (outskirts) and **which trips will I make every day?** (school, work, airport). The safest option for a first move is to [rent long term](/en/long-term-rental) before buying.
 
+If you are arriving from the UK, USA or another country, confirm the exact campus of your children’s school first. BIAM is on the Fez road, while the American School of Marrakesh is on the Ouarzazate road. Try the school run at the right time of day. Our [English-language relocation guide](/en/blog/moving-to-marrakech-expat-guide) includes official school and immigration resources, a housing budget checklist and advice on moving in.
+
 Torn between two areas? [Tell us what you need](/en/demande) and we will suggest properties in each.
 
-*Last updated: November 2026.*
+*Last updated: December 2026.*
 
 ## Frequently asked questions
 
