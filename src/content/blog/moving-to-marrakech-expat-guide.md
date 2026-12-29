@@ -3,70 +3,109 @@ slug: moving-to-marrakech-expat-guide
 lang: en
 translation_key: s-installer-marrakech
 category: location-longue-duree
-title: "Moving to Marrakech: a practical guide for expats"
-meta_title: "Moving to Marrakech: a practical guide for expats"
-meta_description: "Residency permit, housing, banking, healthcare, schools, transport: a practical guide to moving to Marrakech as an expat or retiree."
-excerpt: "Visa, residency permit, housing, banking, healthcare, schools: the steps to settle smoothly in Marrakech, and the order to do them in."
+title: "Moving to Marrakech: a relocation guide for English-speaking expats"
+meta_title: "Moving to Marrakech from the UK or USA: expat guide"
+meta_description: "Planning a move to Marrakech from the UK or USA? Compare rental areas, move-in costs, visa and residency steps, international schools and remote viewings."
+excerpt: "A practical relocation checklist for English-speaking families, couples, retirees and remote workers: housing, budget, schools and residence formalities."
 image_url: /blog/s-installer-marrakech.webp
 date: 2026-10-08
 published: true
-updated: 2026-10-09
+updated: 2026-12-29
 ---
 
-**In short:** many nationalities, including EU, UK and US citizens, can enter Morocco without a visa for a tourist stay of up to 90 days. To stay longer you need to apply for a residency card. The simplest start is to **rent long term**, which also gives you the proof of address needed for most formalities.
+**Moving to Marrakech from the UK, USA or another English-speaking country?** Start by confirming your immigration requirements and choosing a long-term home around your everyday needs: work, school, shops, and transport. Live In Marrakech is a local real estate agency that helps international residents find homes for sale and rent. Browse our [current long-term rentals](/en/long-term-rental) or [tell us your moving date and housing needs](/en/demande).
 
-## 1. Staying: visa and residency card
+## 1. Visa and residence permit
 
-Depending on your nationality, you can enter Morocco without a visa for a tourist stay of up to 90 days. Check your case with the Moroccan consulate in your country before leaving.
+UK and US passport holders can generally visit Morocco for tourism for up to 90 days without a visa. This does not by itself authorise work or long-term residence. Requirements differ depending on the purpose of your stay and your circumstances. If you plan to settle in Morocco, check the process for a residence permit (carte d’immatriculation) before travelling and contact the police or gendarmerie responsible for your place of residence.
 
-To settle long term, you apply for a **residency card** (carte d’immatriculation) with the police services where you live. The documents usually include your passport, photos, proof of accommodation (lease or title deed) and proof of income or activity. The exact list depends on your situation (employee, retiree, investor, spouse of a Moroccan): check with the authorities before preparing the file.
+Official guidance to consult:
 
-## 2. Housing: rent first, buy later
+- [UK government: Living in Morocco](https://www.gov.uk/guidance/living-in-morocco).
+- [UK government: Morocco entry requirements](https://www.gov.uk/foreign-travel-advice/morocco/entry-requirements).
+- [U.S. Department of State: Morocco travel information](https://travel.state.gov/en/international-travel/travel-advisories/morocco.html).
 
-Even if you plan to buy, rent by the year first: you will get to know the areas day to day before committing. Our guide [Best areas to live in Marrakech](/en/blog/best-areas-to-live-marrakech) helps you choose, and you will find our [apartments](/en/long-term-rental/apartments-marrakech) and [villas for long-term rent](/en/long-term-rental/villas-marrakech).
+A passport, proof of housing, photos, and evidence of income or activity may form part of the residence application. Ask the Moroccan authorities which documents are required for your individual circumstances. A rental agreement does not automatically grant residency; we can help with housing, but immigration decisions remain with the authorities.
 
-The written lease is your first official document: it serves as proof of address for the residency card, the bank and schools.
+## 2. Where should you live in Marrakech?
 
-## 3. Banking
+Choose your location by your daily routine rather than simply by the distance from the city centre.
 
-A Moroccan bank account makes it easier to pay rent, bills and everyday purchases. Banks usually ask for your passport, proof of address and proof of income. Non-residents can open specific accounts; if you plan to buy, keep a record of every transfer from abroad (see our guide [Buying property in Morocco as a foreigner](/en/blog/buying-property-morocco-foreigner)).
+- **Gueliz:** city living, with cafes, shops and many services within walking distance. See [homes in Gueliz](/en/areas/gueliz).
+- **Hivernage:** a central residential area with upscale residences; visit at different times of day to check the noise level.
+- **Palmeraie and Fez road:** opportunities for villas with gardens and private pools, especially for households with a car. Browse [homes on the Fez road](/en/areas/fez-road).
+- **Ourika road:** an alternative for those looking for a house outside the city; check travel time to work, school and shops. View [homes along the Ourika road](/en/areas/ourika-road).
 
-## 4. Healthcare
+Our [guide to the best areas of Marrakech](/en/blog/best-areas-to-live-marrakech) compares these neighbourhoods and others.
 
-Marrakech has private clinics and specialist doctors, many of whom speak French and some English. Most expats take out **international health insurance** or private local cover. If you are retired, check with your pension fund and health insurer what remains covered after you move.
+## 3. Housing and the cost of moving in
 
-## 5. Schools
+Renting first lets you experience the area before committing to a purchase. Our long-term homes have a one-year minimum lease. You can search for [apartments](/en/long-term-rental/apartments-marrakech) and [villas](/en/long-term-rental/villas-marrakech), both furnished and unfurnished.
 
-Marrakech has several international schools: schools following the French curriculum, as well as schools offering British or American programmes. Places are limited in some year groups: contact schools several months before the start of the year, and factor the school run into your choice of home.
+There is no single cost of living in Marrakech. To estimate your housing budget, use the current monthly rents displayed on our individual property pages in Moroccan dirhams (MAD), rather than a holiday rental rate. Budget for:
 
-## 6. Getting around
+- First month's rent, plus the security deposit and any agency fee specified in the listing or agreed before signing.
+- Any building or residence fees, water, electricity, internet, and pool or garden maintenance, depending on what the lease includes.
+- Transport, school fees if relevant, and health insurance.
+- Currency exchange and transfer costs if your income is in pounds or dollars.
 
-In Gueliz and Hivernage you can live without a car, walking and using petits taxis. On the outskirts (Palmeraie, Ourika or Fez roads), a car becomes essential. Marrakech-Menara airport is close to the city and connected to many European cities.
+Ask for the exact move-in total and a written lease before paying. The deposit and any advance rent depend on the property and agreement, not on a universal rule. For a furnished home, check the inventory, kitchen equipment and the condition of appliances. For all homes, test heating, air conditioning, water pressure and internet coverage.
 
-## 7. Everyday climate
+## 4. How to arrange a home before you arrive
 
-Summers are very hot and winters mild by day but cool at night. During viewings, check the air conditioning **and** the heating, as well as the insulation: that is what makes the difference in comfort all year round.
+You can begin your property search from abroad. Share your planned arrival date, monthly budget in MAD, desired bedrooms, whether you prefer furnished or unfurnished accommodation, any pets and the school or work location. We can shortlist matching homes and arrange a private viewing, including a live video viewing where available. For a site visit, we work by appointment in Marrakech.
 
-## Where to start?
+[Describe your search in English](/en/demande). If you are not sure which area suits you, say so in the form. Confirm the rent, all charges, the deposit, the viewing arrangements and the terms with the agency before committing.
 
-The simplest order: 1) find a long-term home, 2) open a bank account, 3) apply for the residency card, 4) enrol the children at school. For the first step, [tell us what you need](/en/demande): we will send you a selection of suitable properties and arrange viewings, in person or by video.
+## 5. International schools in Marrakech
 
-*Residency rules change: always check with the Moroccan authorities and your consulate. Last updated: October 2026.*
+Families should confirm the school campus and admissions process before choosing a home.
+
+- The [British International Academy Marrakech (BIAM)](https://biamarrakech.com/application-process/) is on the Fez road (Route de Fès), kilometre 12. For a family considering a British curriculum, villas on that side of Marrakech may be worth exploring.
+- The [American School of Marrakesh (ASM)](https://asm.ac.ma/general-information/) is on the Ouarzazate road, kilometre 9. Its campus is on a different axis, so a Fez road villa is not automatically close to ASM.
+
+Contact the schools directly to check places, admissions, fees and transport. Make the school run at the actual morning and afternoon hours before signing a lease. These are independent schools; Live In Marrakech is not affiliated with them.
+
+## 6. Banking, healthcare and getting around
+
+Ask a Moroccan bank which account and documentation are appropriate for your residency status. If you intend to buy, keep records of international transfers and speak with a notary (see our [guide to buying property in Morocco as a foreigner](/en/blog/buying-property-morocco-foreigner)). Check your health insurance cover, local care options and any pension arrangements before moving.
+
+In central Gueliz and Hivernage, daily trips may be possible on foot or by taxi. On the outskirts, factor a vehicle or reliable transport into your budget. Summers can be very hot, while winter nights are cool; check cooling, heating and insulation for year-round comfort.
+
+## Your relocation checklist
+
+1. Check entry, work and residence requirements with the relevant authorities.
+2. Confirm your arrival date, school or workplace and total monthly housing budget.
+3. Compare available homes and neighbourhoods, and arrange viewings.
+4. Confirm the written lease and move-in costs before paying.
+5. Prepare your residence application, bank, insurance and utilities as appropriate.
+
+[See available homes for long-term rent](/en/long-term-rental) or [send your housing request](/en/demande).
+
+*Official immigration and school sources checked on 29 December 2026. Requirements and availability can change; consult the institutions directly.*
 
 ## Frequently asked questions
 
-### Do I need a visa to move to Marrakech?
+### Do British or American citizens need a visa to move to Marrakech?
 
-Depending on your nationality, you can enter Morocco without a visa for a tourist stay of up to 90 days. To stay longer, you apply for a residency card with the police services where you live. Check your case with the Moroccan consulate before leaving.
+For tourism, UK and US passport holders generally do not need a visa for visits of up to 90 days. A longer stay or work has separate requirements. Check with the Moroccan authorities and the official UK or US travel guidance for your circumstances.
 
-### How do I get a residency card in Morocco?
+### How do I get a residence permit in Morocco?
 
-You apply with the police services where you live. The documents usually include your passport, photos, proof of accommodation such as a lease, and proof of income or activity. The exact list depends on your situation.
+Contact the police or gendarmerie for your area. Proof of accommodation, a passport and documentation of your circumstances may be required. The exact process depends on your reason for living in Morocco. A rental contract alone is not a residence permit.
 
-### Should I rent before buying in Marrakech?
+### What is the best area in Marrakech for English-speaking families?
 
-It is the safest approach: renting by the year lets you get to know the areas day to day before committing. The written lease also serves as proof of address for the residency card, the bank and schools.
+Choose the area according to the school campus and daily travel needs. For BIAM, consider the Fez road; for the American School of Marrakesh, check routes towards the Ouarzazate road. Gueliz and Hivernage are alternatives for people who prefer a central lifestyle.
+
+### What does it cost to rent a home long term in Marrakech?
+
+Our live catalogue shows monthly rents in MAD. Prices vary by location, size, furnishings and amenities. Add the applicable deposit, agency fee and any other charges to estimate the amount due at move-in.
+
+### Can I arrange a rental viewing from the UK or USA?
+
+Yes, we can help shortlist suitable homes and arrange video viewings where available, followed by an appointment in Marrakech. Share your arrival date, budget, preferred areas, bedroom count and furnishing requirements via the English property request form.
 
 ### What documents do I need to rent with Live In Marrakech?
 
-A passport or a national ID card is enough. The lease is one year minimum, and the security deposit is one month’s rent for an unfurnished home or two months for a furnished one.
+Our usual rental paperwork starts with a passport or national ID card. Our long-term rentals have a one-year minimum lease. We confirm the deposit and other conditions for each home before signing; additional conditions may apply.
