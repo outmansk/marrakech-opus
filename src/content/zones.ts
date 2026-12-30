@@ -142,8 +142,19 @@ const CONFIRMED_DEPOSIT_MONTHS: Readonly<Partial<Record<string, number>>> = {
   "DP-26-SALMA": 2,
 };
 
-/** Deposit in months of rent: the owner's figure when given, else the rule (2 furnished, 1 unfurnished); null = unknown. */
+// The owner of Maison Chwiter confirmed a fixed MAD amount, not a multiple of the rent.
+const CONFIRMED_FIXED_DEPOSIT_MAD: Readonly<Partial<Record<string, number>>> = {
+  "DP-26-CHW20": 50000,
+};
+
+/** Fixed security deposit in MAD, if expressly confirmed for the listing. */
+export function fixedDepositMadOf(property: Pick<Bien, "reference">): number | null {
+  return CONFIRMED_FIXED_DEPOSIT_MAD[property.reference?.trim().toUpperCase() ?? ""] ?? null;
+}
+
+/** Deposit in months of rent, or null for a fixed amount or an unknown furnishing status. */
 export function depositMonthsOf(property: Pick<Bien, "id" | "meuble" | "reference">): number | null {
+  if (fixedDepositMadOf(property) !== null) return null;
   const owner = CONFIRMED_DEPOSIT_MONTHS[property.reference?.trim().toUpperCase() ?? ""] ?? FACTS[property.id]?.caution_mois;
   if (owner) return owner;
   const furnished = furnishedOf(property);
