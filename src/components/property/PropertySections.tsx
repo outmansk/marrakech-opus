@@ -8,7 +8,7 @@ import type { Bien } from "@/types/property";
 import type { Lang } from "@/i18n/routing";
 import { useLocalizedText } from "@/hooks/useLocalizedText";
 import { distanceLabel, equipmentName, placeName } from "@/lib/propertyI18n";
-import { ZONES, depositMonthsOf, furnishedOf, zoneIn, zoneLabel, zoneOf } from "@/content/zones";
+import { ZONES, depositMonthsOf, fixedDepositMadOf, furnishedOf, zoneIn, zoneLabel, zoneOf } from "@/content/zones";
 import { areaPageOf, areaPath } from "@/content/areaPages";
 import { isUnavailable } from "@/lib/propertyServices";
 import { AGENCY } from "@/content/agency";
@@ -217,7 +217,10 @@ export function RentalTerms({ property }: { property: Bien }) {
   const rent = property.prix_location_longue;
   const furnished = furnishedOf(property);
   const months = depositMonthsOf(property);
-  const deposit = months === null
+  const fixedMad = fixedDepositMadOf(property);
+  const deposit = fixedMad !== null
+    ? formatPrice(fixedMad, "MAD", lang)
+    : months === null
     ? tL("2 mois (meublé) · 1 mois (vide)", "2 months (furnished) · 1 month (unfurnished)", "2 meses (amueblado) · 1 mes (sin amueblar)")
     : `${months === 1 ? tL("1 mois de loyer", "1 month’s rent", "1 mes de alquiler") : tL(`${months} mois de loyer`, `${months} months’ rent`, `${months} meses de alquiler`)}${rent ? ` (${formatPrice(rent * months, property.devise, lang)})` : ""}`;
   const rows = [
