@@ -19,7 +19,7 @@ import { propertyIdFromParam, propertyPath } from "@/lib/propertyUrl";
 import { useLocalePath } from "@/hooks/useLocalePath";
 import { useLocalizedText } from "@/hooks/useLocalizedText";
 import { getImageUrl } from "@/lib/cloudinary";
-import { depositMonthsOf, furnishedOf, zoneLabel } from "@/content/zones";
+import { depositMonthsOf, fixedDepositMadOf, furnishedOf, zoneLabel } from "@/content/zones";
 import { AGENCY } from "@/content/agency";
 import { equipmentName, propertyMetaDescription, propertySeoTitle, propertyText, serviceName, typeName } from "@/lib/propertyI18n";
 import { LANGS, localizePath, type Lang } from "@/i18n/routing";
@@ -193,6 +193,8 @@ const PropertyDetail = () => {
   const furnished = longTerm ? furnishedOf(property) : null;
   // Deposit: the owner's figure when given, else the rule (two months furnished, one month unfurnished).
   const depositMonths = longTerm ? depositMonthsOf(property) : null;
+  const fixedDepositMad = longTerm ? fixedDepositMadOf(property) : null;
+  const fixedDepositLabel = fixedDepositMad === null ? null : formatPrice(fixedDepositMad, "MAD", lang);
   const deposit = depositMonths && property.prix_location_longue ? property.prix_location_longue * depositMonths : null;
 
   const share = async () => {
@@ -287,7 +289,7 @@ const PropertyDetail = () => {
                         <span className="rounded-md bg-primary-soft px-2 py-0.5 text-[11px] font-semibold uppercase tracking-[0.1em] text-primary">
                           {furnished ? tL("Meublé", "Furnished", "Amueblado") : tL("Vide", "Unfurnished", "Sin amueblar")}
                         </span>
-                        {depositMonths === 1 ? tL("Caution : 1 mois de loyer", "Deposit: 1 month’s rent", "Fianza: 1 mes de alquiler") : tL(`Caution : ${depositMonths} mois de loyer`, `Deposit: ${depositMonths} months’ rent`, `Fianza: ${depositMonths} meses de alquiler`)}
+                        {fixedDepositLabel !== null ? tL(`Caution : ${fixedDepositLabel}`, `Deposit: ${fixedDepositLabel}`, `Fianza: ${fixedDepositLabel}`) : depositMonths === 1 ? tL("Caution : 1 mois de loyer", "Deposit: 1 month’s rent", "Fianza: 1 mes de alquiler") : tL(`Caution : ${depositMonths} mois de loyer`, `Deposit: ${depositMonths} months’ rent`, `Fianza: ${depositMonths} meses de alquiler`)}
                         {deposit && ` (${formatPrice(deposit, property.devise, lang)})`}
                       </p>
                     )}

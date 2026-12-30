@@ -52,6 +52,17 @@ describe("listing display for the selected transaction", () => {
     expect(screen.getByText(/2 mois de loyer.*20\s000 MAD/)).toBeInTheDocument();
   });
 
+  it("shows Chwiter's fixed 50,000 MAD security deposit on the card and rental terms", () => {
+    const property = listing({ titre: "Maison Chwiter", reference: "DP-26-CHW20", type: "maison", services: ["location-longue-duree"], prix_location_longue: 12000, prix: 12000, meuble: true });
+    const { rerender } = render(<MemoryRouter><PropertyCard property={property} /><RentalTerms property={property} /></MemoryRouter>);
+    expect(within(screen.getByRole("article")).getByText(/Caution : 50\s000 MAD/)).toBeInTheDocument();
+    expect(screen.getByText(/^50\s000 MAD$/)).toBeInTheDocument();
+    expect(screen.queryByText(/24\s000 MAD/)).not.toBeInTheDocument();
+    rerender(<MemoryRouter><PropertyCard property={{ ...property, prix_location_longue: 14000 }} /><RentalTerms property={{ ...property, prix_location_longue: 14000 }} /></MemoryRouter>);
+    expect(screen.getByText(/^50\s000 MAD$/)).toBeInTheDocument();
+    expect(screen.queryByText(/28\s000 MAD/)).not.toBeInTheDocument();
+  });
+
   it("keeps a sublet-only listing monthly and does not display buying terms", () => {
     expect(resolveListingPrice(tazinsky)).toEqual({ kind: "sous-location", amount: 30000 });
     const { rerender } = render(<Reassurance rental={false} sublease />);

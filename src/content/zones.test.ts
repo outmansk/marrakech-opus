@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { depositMonthsOf } from "./zones";
+import { depositMonthsOf, fixedDepositMadOf } from "./zones";
 
 describe("depositMonthsOf", () => {
   it("uses the confirmed Agafay and Salma deposits without changing furnishing", () => {
@@ -11,5 +11,16 @@ describe("depositMonthsOf", () => {
     expect(depositMonthsOf({ id: "another", reference: null, meuble: true })).toBe(2);
     expect(depositMonthsOf({ id: "another", reference: null, meuble: false })).toBe(1);
     expect(depositMonthsOf({ id: "another", reference: null, meuble: null })).toBeNull();
+  });
+});
+
+describe("Maison Chwiter deposit", () => {
+  it("uses the confirmed fixed MAD figure rather than two months of rent", () => {
+    const chwiter = { id: "chwiter", reference: " dp-26-chw20 ", meuble: true };
+    expect(fixedDepositMadOf(chwiter)).toBe(50000);
+    expect(depositMonthsOf(chwiter)).toBeNull();
+    const another = { id: "another", reference: "DP-26-OTHER", meuble: true };
+    expect(fixedDepositMadOf(another)).toBeNull();
+    expect(depositMonthsOf(another)).toBe(2);
   });
 });
