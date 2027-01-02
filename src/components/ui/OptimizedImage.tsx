@@ -13,8 +13,13 @@ interface OptimizedImageProps extends Omit<React.ImgHTMLAttributes<HTMLImageElem
   alt: string;
   /** Preset size — controls Cloudinary transformation applied */
   size?: ImageSize;
-  /** Force eager loading (above-the-fold images, e.g. hero) */
+  /** Load at once instead of waiting for the image to come near the screen (e.g. the full-screen viewer). */
   eager?: boolean;
+  /**
+   * The main image of the page (LCP): loaded at once with a high priority and never faded in.
+   * One per page: first photo of the property gallery, first catalogue card.
+   */
+  priority?: boolean;
   /** Wrapper element class name */
   wrapperClassName?: string;
   /** Wrapper inline style */
@@ -56,40 +61,52 @@ function Shimmer({ className }: { className?: string }) {
  * - Backward-compatible with legacy Supabase full URLs
  * - Responsive srcSet (300w / 600w / 900w / 1200w) for Cloudinary assets
  * - Native lazy loading (the image address stays in the pre-rendered HTML)
- * - Shimmer skeleton placeholder while loading
- * - Smooth fade-in transition on load
+ * - Visible without JavaScript: the pre-rendered image shows as soon as the browser has it,
+ *   over a shimmer placeholder (the image is positioned after it, so it covers it once painted)
+ * - Fade-in only for images still loading once the page is interactive (never for `priority`)
  */
 export function OptimizedImage({
   src,
   alt,
   size = 'card',
   eager = false,
+  priority = false,
   className,
   wrapperClassName,
   wrapperStyle,
   aspectRatio,
   ...props
 }: OptimizedImageProps) {
-  const [loaded, setLoaded] = useState(false);
-  const [errored, setErrored] = useState(false);
+  // Kept per address, so a new `src` starts again from "not loaded".
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null);
+  const [erroredSrc, setErroredSrc] = useState<string | null>(null);
+  // Off in the pre-rendered HTML and at hydration (same markup on both sides): nothing waits for JavaScript.
+  const [fade, setFade] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
+  const loaded = loadedSrc === src;
+  const errored = erroredSrc === src;
 
-  // Reset error state when src changes; an image already loaded before hydration counts as loaded.
+  // An image may have loaded (or failed) before React took over the pre-rendered HTML.
+  // One still loading at that point fades in when it arrives, unless it is the page's main image.
   useEffect(() => {
-    setErrored(false);
-    setLoaded(!!imgRef.current?.complete && (imgRef.current?.naturalWidth ?? 0) > 0);
-  }, [src]);
+    const img = imgRef.current;
+    if (!img) return;
+    if (img.complete) {
+      if (img.naturalWidth > 0) setLoadedSrc(src);
+      else setErroredSrc(src);
+    } else if (!priority) {
+      setFade(true);
+    }
+  }, [src, priority]);
 
   // ── Error handler — fallback to placeholder ─────────────────────────────────
   const handleError = useCallback(() => {
-    if (!errored) {
-      setErrored(true);
-      setLoaded(true); // Stop the shimmer
-      if (import.meta.env.DEV) {
-        console.warn(`[OptimizedImage] Failed to load: "${src}" → resolved to "${getImageUrl(src, size)}"`);
-      }
+    if (erroredSrc === src) return;
+    setErroredSrc(src);
+    if (import.meta.env.DEV) {
+      console.warn(`[OptimizedImage] Failed to load: "${src}" → resolved to "${getImageUrl(src, size)}"`);
     }
-  }, [errored, src, size]);
+  }, [erroredSrc, src, size]);
 
   // ── Derived URLs ────────────────────────────────────────────────────────────
   // The address is always in the HTML (pre-rendered pages, image search, AI crawlers);
@@ -111,8 +128,8 @@ export function OptimizedImage({
       className={cn('relative overflow-hidden bg-muted', wrapperClassName)}
       style={wrapperStyle}
     >
-      {/* Shimmer skeleton */}
-      {!loaded && <Shimmer />}
+      {/* Shimmer skeleton, behind the image */}
+      {!loaded && !errored && <Shimmer />}
 
       {/* Error placeholder overlay */}
       {errored && (
@@ -133,13 +150,15 @@ export function OptimizedImage({
         width={props.width ?? presetWidth}
         height={props.height ?? presetHeight}
         alt={alt}
-        loading={eager ? 'eager' : 'lazy'}
+        loading={priority || eager ? 'eager' : 'lazy'}
         decoding="async"
-        onLoad={() => setLoaded(true)}
+        // React 18 only knows the lowercase HTML attribute.
+        {...(priority ? { fetchpriority: 'high' } : {})}
+        onLoad={() => setLoadedSrc(src)}
         onError={handleError}
         className={cn(
-          'transition-opacity duration-500 ease-in-out',
-          loaded ? 'opacity-100' : 'opacity-0',
+          'relative transition-opacity duration-500 ease-in-out',
+          fade && !loaded && 'opacity-0',
           errored && 'hidden',
           className
         )}

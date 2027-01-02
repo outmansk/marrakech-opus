@@ -15,8 +15,9 @@ export default {
     },
     extend: {
       fontFamily: {
-        serif: ["Cormorant Garamond", "Georgia", "serif"],
-        sans: ["Montserrat", "-apple-system", "sans-serif"],
+        // Same stacks as --font-serif / --font-sans in src/index.css (resized fallbacks: no layout shift).
+        serif: ["Cormorant Garamond", "Cormorant Garamond Fallback", "Cormorant Garamond Fallback Android", "Georgia", "serif"],
+        sans: ["Montserrat", "Montserrat Fallback", "Montserrat Fallback Android", "-apple-system", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

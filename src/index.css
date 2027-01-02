@@ -1,4 +1,64 @@
-/* Google Fonts loaded via <link> in index.html for non-blocking rendering */
+/* Google Fonts loaded via <link> in index.html for non-blocking rendering.
+   (Serving them from the site was measured in January 2027: no gain, and a slower home page,
+   because same-origin fonts start before the hero photo is painted.) */
+
+/* Fallback fonts resized to the proportions of the real ones (widths measured on the site's own
+   texts, ascent/descent of the real fonts), so the text keeps its line breaks when the real font
+   arrives and the page does not move (CLS). Arial / Times New Roman: Windows, Mac, iPhone (Liberation,
+   Arimo and Tinos have the same metrics on Linux and ChromeOS). Roboto / Noto Serif: Android.
+   If a font or its weights change, measure again (canvas measureText, web font vs local font). */
+@font-face {
+  font-family: 'Montserrat Fallback';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('Arimo');
+  size-adjust: 109.96%;
+  ascent-override: 88.03%;
+  descent-override: 22.83%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Montserrat Fallback Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 111.07%;
+  ascent-override: 87.15%;
+  descent-override: 22.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cormorant Garamond Fallback';
+  font-style: normal;
+  src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'), local('Tinos');
+  size-adjust: 95.79%;
+  ascent-override: 96.46%;
+  descent-override: 29.96%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cormorant Garamond Fallback';
+  font-style: italic;
+  src: local('Times New Roman Italic'), local('TimesNewRomanPS-ItalicMT'), local('Liberation Serif Italic'), local('Tinos Italic');
+  size-adjust: 86.8%;
+  ascent-override: 106.45%;
+  descent-override: 33.06%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cormorant Garamond Fallback Android';
+  font-style: normal;
+  src: local('Noto Serif'), local('NotoSerif-Regular');
+  size-adjust: 81.51%;
+  ascent-override: 113.36%;
+  descent-override: 35.21%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Cormorant Garamond Fallback Android';
+  font-style: italic;
+  src: local('Noto Serif Italic'), local('NotoSerif-Italic');
+  size-adjust: 76.27%;
+  ascent-override: 121.14%;
+  descent-override: 37.63%;
+  line-gap-override: 0%;
+}
 
 @tailwind base;
 @tailwind components;
@@ -42,8 +102,8 @@
     --bronze-foreground: 40 20% 98%;
     --terracotta: 15 39% 44%;
 
-    --font-serif: 'Cormorant Garamond', Georgia, serif;
-    --font-sans: 'Montserrat', -apple-system, sans-serif;
+    --font-serif: 'Cormorant Garamond', 'Cormorant Garamond Fallback', 'Cormorant Garamond Fallback Android', Georgia, serif;
+    --font-sans: 'Montserrat', 'Montserrat Fallback', 'Montserrat Fallback Android', -apple-system, sans-serif;
 
     /* Back-office : statuts et actions de contact */
     --primary-soft: 72 23% 92%;

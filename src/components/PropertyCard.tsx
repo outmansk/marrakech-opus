@@ -17,9 +17,11 @@ interface PropertyCardProps {
   property: Bien;
   revealDelay?: number;
   activeType?: string;
+  /** First card of a list that starts on screen (catalogue): its photo is the page's main image. */
+  priority?: boolean;
 }
 
-const PropertyCard = ({ property, activeType }: PropertyCardProps) => {
+const PropertyCard = ({ property, activeType, priority = false }: PropertyCardProps) => {
   const tL = useLocalizedText();
   const { lang, lp } = useLocalePath();
   const titre = propertyText(property, lang).titre;
@@ -82,7 +84,7 @@ const PropertyCard = ({ property, activeType }: PropertyCardProps) => {
     <div className="mobile-property-visible h-full w-full [container-type:inline-size]">
       <article className="group flex h-full flex-col border border-[#e6ddd0] bg-[#fffdf9] text-[#211f1b] transition-[box-shadow,border-color] duration-300 hover:border-[#d6c9b6] hover:shadow-[0_24px_44px_-30px_rgba(33,31,27,0.45)]">
         <Link to={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-[4/3] flex-none overflow-hidden bg-[#e9e1d5]">
-          <OptimizedImage src={image} alt={`${typeLabel ?? ""} — ${titre}`} size="card" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]" wrapperClassName="h-full w-full" />
+          <OptimizedImage src={image} alt={`${typeLabel ?? ""} — ${titre}`} size="card" priority={priority} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.035]" wrapperClassName="h-full w-full" />
           <span className={`pointer-events-none absolute left-3.5 top-3.5 z-[1] px-3 pb-2 pt-[9px] text-xs font-medium uppercase leading-none tracking-[0.12em] ${isSale ? "bg-[#211f1b] text-[#fbf8f2]" : "bg-[#a4573e] text-white"}`}>{badge}</span>
           {isUnavailable(property) && (
             <span className="absolute inset-0 z-[2] flex flex-col items-center justify-center gap-2 bg-[#211f1b]/45 px-4 text-center">

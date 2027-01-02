@@ -59,7 +59,7 @@ export default function PhotoGallery({ images, alt, badges }: { images: string[]
               className="h-full w-full shrink-0 snap-center"
               aria-label={tL(`Agrandir la photo ${i + 1}`, `Enlarge photo ${i + 1}`, `Ampliar la foto ${i + 1}`)}
             >
-              <OptimizedImage src={src} alt={photoAlt(i)} eager={i === 0} size="hero" className="h-full w-full object-cover" wrapperClassName="h-full w-full" />
+              <OptimizedImage src={src} alt={photoAlt(i)} priority={i === 0} size="hero" className="h-full w-full object-cover" wrapperClassName="h-full w-full" />
             </button>
           ))}
         </div>
@@ -107,7 +107,8 @@ export default function PhotoGallery({ images, alt, badges }: { images: string[]
               <OptimizedImage
                 src={src}
                 alt={photoAlt(i === 0 ? main : i)}
-                eager={i === 0}
+                // Same address as the first photo of the phone carousel: one download, high priority.
+                priority={i === 0}
                 size={i === 0 ? "hero" : "card"}
                 className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 wrapperClassName="h-full w-full"

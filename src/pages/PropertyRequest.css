@@ -2,13 +2,13 @@
    Animations are CSS only (no JavaScript needed to see the content) and stop for reduced motion. */
 
 .request-page-v2 {
-  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: var(--font-sans);
   color: #211f1b;
   background-color: #f6f1e8;
 }
 
 .font-serif-luxury {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: var(--font-serif);
 }
 
 /* A new question slides in from the side it comes from. */
