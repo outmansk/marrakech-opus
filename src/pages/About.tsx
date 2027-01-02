@@ -57,6 +57,7 @@ export default function About() {
         <ul>
           <li><Link to={landingPath("location", lang)}>{tL("Location longue durée", "Long-term rentals", "Alquiler de larga duración")}</Link> — {tL("villas et appartements, meublés ou vides, avec un bail d’un an minimum.", "villas and apartments, furnished or unfurnished, with a one-year minimum lease.", "villas y pisos, amueblados o no, con contrato de un año como mínimo.")}</li>
           <li><Link to={landingPath("vente", lang)}>{tL("Vente", "Sales", "Venta")}</Link> — {tL("villas, maisons et riads, selon les disponibilités.", "villas, houses and riads, depending on availability.", "villas, casas y riads, según disponibilidad.")}</li>
+          <li><Link to={lp("/proprietaires")}>{tL("Propriétaires", "Owners", "Propietarios")}</Link> — {tL("nous louons votre villa ou appartement à l’année et suivons le bien après la signature.", "we rent out your villa or apartment by the year and look after it after signing.", "alquilamos su villa o piso por años y seguimos el inmueble después de la firma.")}</li>
           <li><Link to={lp("/demande")}>{tL("Recherche sur mesure", "Tailored search", "Búsqueda a medida")}</Link> — {tL("décrivez le bien que vous cherchez, nous vous envoyons une sélection.", "describe the home you are looking for and we send you a selection.", "describa el inmueble que busca y le enviamos una selección.")}</li>
         </ul>
       </section>
@@ -76,7 +77,7 @@ export default function About() {
         <h2>{tL("Nos règles de location à l’année", "Our long-term rental rules", "Nuestras condiciones de alquiler")}</h2>
         <ul>
           <li>{tL("Bail d’un an minimum.", "One-year minimum lease.", "Contrato de un año como mínimo.")}</li>
-          <li>{tL("Dépôt de garantie : le montant dépend du bien et des conditions de location.", "Security deposit: the amount depends on the property and rental terms.", "Fianza: dos meses de alquiler para una vivienda amueblada, un mes para una sin amueblar.")}</li>
+          <li>{tL("Dépôt de garantie : le montant dépend du bien et des conditions de location.", "Security deposit: the amount depends on the property and rental terms.", "Fianza: el importe depende del inmueble y de las condiciones de alquiler.")}</li>
           <li>{tL("Document demandé : un passeport ou une carte d’identité, rien d’autre.", "Document required: a passport or a national ID card, nothing else.", "Documento necesario: un pasaporte o un documento de identidad, nada más.")}</li>
           <li>{tL("Visite sur place ou en vidéo sur WhatsApp.", "In-person or video viewings on WhatsApp.", "Visita en persona o por vídeo en WhatsApp.")}</li>
         </ul>

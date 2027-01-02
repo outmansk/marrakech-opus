@@ -56,6 +56,7 @@ export const AREA_COPY: Record<string, Record<Lang, AreaCopy>> = {
       about: [
         "Au nord-est de Marrakech, au-delà de la Palmeraie, la route de Fès est un secteur de villas sur de grands terrains, souvent avec jardin, oliviers et piscine privée. L’ambiance y est plus campagnarde qu’en ville, avec plus d’espace pour le même budget qu’un quartier central.",
         "D’après nos annonces, on y est à environ 15 à 20 minutes du centre. Une voiture est indispensable pour les courses, l’école ou le travail : avant de vous décider, faites le trajet aux heures où vous le ferez au quotidien.",
+        "Pour les familles : la British International Academy Marrakech (BIAM) est installée sur la route de Fès, au kilomètre 12. Vérifiez auprès de l’école les places, l’admission et le transport, puis faites le trajet de l’école aux heures réelles avant de signer le bail.",
       ],
     },
     en: {
@@ -65,6 +66,7 @@ export const AREA_COPY: Record<string, Record<Lang, AreaCopy>> = {
       about: [
         "North-east of Marrakech, beyond the Palmeraie, the Fez road is an area of villas on large plots, often with a garden, olive trees and a private pool. It feels more like the countryside than the city, with more space for the same budget than a central district.",
         "According to our listings, it is about 15 to 20 minutes from the centre. A car is essential for shopping, school or work: before you decide, drive the route at the times you will travel every day.",
+        "For families: the British International Academy Marrakech (BIAM) is on the Fez road, at kilometre 12. Check places, admissions and transport with the school, then drive the school run at the real times before you sign the lease.",
       ],
     },
     es: {
@@ -74,6 +76,7 @@ export const AREA_COPY: Record<string, Record<Lang, AreaCopy>> = {
       about: [
         "Al noreste de Marrakech, más allá de la Palmeraie, la carretera de Fez es una zona de villas en grandes parcelas, a menudo con jardín, olivos y piscina privada. El ambiente es más de campo que de ciudad, con más espacio por el mismo presupuesto que un barrio céntrico.",
         "Según nuestros anuncios, está a unos 15 o 20 minutos del centro. El coche es imprescindible para las compras, el colegio o el trabajo: antes de decidirse, haga el trayecto a las horas en que lo hará cada día.",
+        "Para las familias: la British International Academy Marrakech (BIAM) está en la carretera de Fez, en el kilómetro 12. Consulte con el colegio las plazas, la admisión y el transporte, y haga el trayecto a las horas reales antes de firmar el contrato.",
       ],
     },
   },
@@ -114,6 +117,7 @@ export const AREA_COPY: Record<string, Record<Lang, AreaCopy>> = {
       about: [
         "Marrakech compte plusieurs parcours de golf autour de la ville. Autour de certains se sont construits des domaines résidentiels fermés, avec gardiennage, espaces verts et piscines, comme Prestigia Ambre.",
         "On y vit en appartement ou en villa, dans un cadre calme et entretenu. D’après nos annonces, ce secteur est à quelques minutes de l’aéroport et de l’Hivernage : un bon compromis pour ceux qui veulent la sécurité d’une résidence sans s’éloigner de la ville. Une voiture reste nécessaire au quotidien.",
+        "Nos villas près des golfs d’Amelkis et d’Al Maaden sont du côté de la route de Ouarzazate, où se trouve l’American School of Marrakesh (ASM), au kilomètre 9. Pour une famille dont les enfants y sont inscrits, c’est ce secteur qu’il faut regarder en priorité, plutôt que la route de Fès.",
       ],
     },
     en: {
@@ -123,6 +127,7 @@ export const AREA_COPY: Record<string, Record<Lang, AreaCopy>> = {
       about: [
         "Marrakech has several golf courses around the city. Gated residential estates have been built around some of them, with security, green spaces and pools, such as Prestigia Ambre.",
         "People live there in apartments or villas, in a quiet, well-kept setting. According to our listings, the area is a few minutes from the airport and Hivernage: a good compromise for those who want the security of a gated residence without moving far from the city. A car is still needed day to day.",
+        "Our villas near the Amelkis and Al Maaden golf courses are on the Ouarzazate road side, where the American School of Marrakesh (ASM) is located, at kilometre 9. For a family whose children attend ASM, this is the area to look at first, rather than the Fez road.",
       ],
     },
     es: {
@@ -132,6 +137,7 @@ export const AREA_COPY: Record<string, Record<Lang, AreaCopy>> = {
       about: [
         "Marrakech cuenta con varios campos de golf alrededor de la ciudad. Junto a algunos se han construido complejos residenciales cerrados, con vigilancia, zonas verdes y piscinas, como Prestigia Ambre.",
         "Se vive en apartamento o en villa, en un entorno tranquilo y cuidado. Según nuestros anuncios, la zona está a pocos minutos del aeropuerto y de Hivernage: un buen término medio para quien quiere la seguridad de una residencia sin alejarse de la ciudad. El coche sigue siendo necesario a diario.",
+        "Nuestras villas cerca de los golfs de Amelkis y Al Maaden están del lado de la carretera de Ouarzazate, donde se encuentra la American School of Marrakesh (ASM), en el kilómetro 9. Para una familia cuyos hijos estudian allí, es la zona que hay que mirar primero, antes que la carretera de Fez.",
       ],
     },
   },

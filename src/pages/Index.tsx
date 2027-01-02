@@ -198,6 +198,30 @@ const Index = () => {
           </div>
         </section>
 
+        {/* Propriétaires */}
+        <section className="border-t border-[#e3d9ca] bg-[#fbf8f2] px-5 py-14 lg:px-0 lg:py-20">
+          <div className="mx-auto flex max-w-[1312px] flex-col gap-5 lg:px-16">
+            <p className={`${eyebrowClass} text-[#a4573e]`}>{tL("Propriétaires", "Owners", "Propietarios")}</p>
+            <h2 className="max-w-[760px] text-[34px] font-normal leading-[1.05] tracking-[-0.02em] text-[#211f1b] lg:text-[48px] lg:leading-[1.04]">
+              {tL("Vous avez une villa ou un appartement à Marrakech ?", "Do you own a villa or an apartment in Marrakech?", "¿Tiene una villa o un piso en Marrakech?")}
+            </h2>
+            <p className="max-w-[640px] text-[15px] leading-[1.75] text-[#4f4a43] lg:text-base lg:leading-[1.8]">
+              {tL(
+                "Nous trouvons un locataire à l’année, faisons signer le bail, y compris à distance, et suivons le bien après la signature, même si vous vivez à l’étranger.",
+                "We find a long-term tenant, get the lease signed, remotely if needed, and look after the property after signing, even if you live abroad.",
+                "Encontramos un inquilino por años, firmamos el contrato, también a distancia, y seguimos el inmueble después de la firma, aunque viva en el extranjero.",
+              )}
+            </p>
+            <Link
+              to={lp("/proprietaires")}
+              className="flex min-h-14 w-fit items-center gap-3.5 bg-[#211f1b] px-6 text-xs font-medium uppercase leading-none tracking-[0.16em] text-[#fbf8f2] transition-colors duration-200 hover:bg-[#a4573e]"
+            >
+              {tL("Louer mon bien", "Rent out my home", "Alquilar mi inmueble")}
+              <ArrowRight size={18} strokeWidth={1.5} aria-hidden="true" />
+            </Link>
+          </div>
+        </section>
+
         {/* Solution pour agences */}
         <section className="border-t border-[#e3d9ca] bg-[#ede5d8] px-5 py-16 lg:px-0 lg:py-[112px]">
           <div className="mx-auto grid max-w-[1312px] gap-10 lg:grid-cols-[6fr_6fr] lg:items-center lg:gap-16 lg:px-16">

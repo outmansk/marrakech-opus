@@ -23,6 +23,7 @@ export interface PublicPages {
   PropertyRequest: ComponentType;
   ServiceLanding: ComponentType;
   About: ComponentType;
+  Owners: ComponentType;
   LegalNotice: ComponentType;
   Privacy: ComponentType;
   AgencySolution: ComponentType;
@@ -76,6 +77,7 @@ const publicRoutes = (p: PublicPages) => [
   <Route key="contact" path="contact" element={<p.Contact />} />,
   <Route key="demande" path="demande" element={<p.PropertyRequest />} />,
   <Route key="about" path="a-propos" element={<p.About />} />,
+  <Route key="owners" path="proprietaires" element={<p.Owners />} />,
   <Route key="legal" path="mentions-legales" element={<p.LegalNotice />} />,
   <Route key="privacy" path="confidentialite" element={<p.Privacy />} />,
   <Route key="agencies" path="solution-agences" element={<p.AgencySolution />} />,

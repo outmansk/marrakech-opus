@@ -36,8 +36,10 @@ const Header = () => {
     { to: "/", label: t("nav.accueil") },
     { to: "/catalogue", label: t("nav.catalogue") },
     { to: "/demande", label: tL("Décrire ma recherche", "Tell us what you need", "Cuéntenos qué busca") },
+    { to: "/proprietaires", label: tL("Propriétaires", "Owners", "Propietarios") },
     { to: "/blog", label: t("nav.blog") },
-    { to: "/solution-agences", label: tL("Pour les agences", "For agencies", "Para agencias") },
+    // Hidden from the desktop bar below xl so the logo keeps its room (still in the mobile menu and footer).
+    { to: "/solution-agences", label: tL("Pour les agences", "For agencies", "Para agencias"), wideOnly: true },
     { to: "/contact", label: t("nav.contact") },
   ];
 
@@ -54,11 +56,11 @@ const Header = () => {
           </Link>
 
           <nav className="hidden items-center gap-4 lg:flex xl:gap-8" aria-label="Navigation principale">
-            {links.map(({ to, label }) => (
+            {links.map(({ to, label, wideOnly }) => (
               <Link
                 key={to}
                 to={lp(to)}
-                className={`relative whitespace-nowrap py-2 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors xl:tracking-[0.2em] duration-200 ${overHomeHero ? (active(to) ? "text-white" : "text-white/80 hover:text-white") : active(to) ? "text-[#a4573e]" : "text-[#5c574f] hover:text-[#211f1b]"}`}
+                className={`${wideOnly ? "hidden xl:inline " : ""}relative whitespace-nowrap py-2 text-[10px] font-medium uppercase tracking-[0.12em] transition-colors xl:tracking-[0.2em] duration-200 ${overHomeHero ? (active(to) ? "text-white" : "text-white/80 hover:text-white") : active(to) ? "text-[#a4573e]" : "text-[#5c574f] hover:text-[#211f1b]"}`}
               >
                 {label}
                 {active(to) && <span className={`absolute inset-x-0 -bottom-1 h-px ${overHomeHero ? "bg-[#e7b39f]" : "bg-[#a4573e]"}`} />}

@@ -33,13 +33,14 @@ import PropertyRequest from "./pages/PropertyRequest";
 import NotFound from "./pages/NotFound";
 import ServiceLanding from "./pages/ServiceLanding";
 import About from "./pages/About";
+import Owners from "./pages/Owners";
 import AgencySolution from "./pages/AgencySolution";
 import LegalNotice from "./pages/LegalNotice";
 import Privacy from "./pages/Privacy";
 
-const pages: PublicPages = { Index, Catalogue, PropertyDetail, Blog, BlogPost, Contact, PropertyRequest, ServiceLanding, About, LegalNotice, Privacy, AgencySolution, NotFound };
+const pages: PublicPages = { Index, Catalogue, PropertyDetail, Blog, BlogPost, Contact, PropertyRequest, ServiceLanding, About, Owners, LegalNotice, Privacy, AgencySolution, NotFound };
 
-const STATIC_PATHS = ["/", "/catalogue", "/blog", "/contact", "/demande", "/a-propos", "/mentions-legales", "/confidentialite", "/solution-agences"];
+const STATIC_PATHS = ["/", "/catalogue", "/blog", "/contact", "/demande", "/a-propos", "/proprietaires", "/mentions-legales", "/confidentialite", "/solution-agences"];
 
 /** Every public address to pre-render, in every language. */
 export async function getPrerenderPaths(): Promise<string[]> {
@@ -76,7 +77,7 @@ async function prefetch(queryClient: QueryClient, url: string) {
     queryClient.prefetchQuery(propertiesQueryOptions(CAROUSEL_QUERY)),
     queryClient.prefetchQuery(propertiesQueryOptions(RECENT_DEALS_QUERY)),
   ]);
-  else if (section === "catalogue" || section === "a-propos") await queryClient.prefetchQuery(propertiesQueryOptions({ statut: ["publie", "vendu-loue"] }));
+  else if (section === "catalogue" || section === "a-propos" || section === "proprietaires") await queryClient.prefetchQuery(propertiesQueryOptions({ statut: ["publie", "vendu-loue"] }));
   else if (section === "bien" && param) {
     // The property and the list its "similar properties" are picked from.
     await Promise.all([

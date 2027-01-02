@@ -1889,7 +1889,7 @@ CREATE TABLE IF NOT EXISTS public.ai_questions (
   langue      TEXT NOT NULL CHECK (langue IN ('fr', 'en', 'es')),
   theme       TEXT NOT NULL CHECK (theme IN (
                 'location-longue', 'achat', 'sous-location', 'quartiers',
-                'expatriation', 'agence', 'prix', 'juridique', 'courte-duree')),
+                'expatriation', 'agence', 'prix', 'juridique', 'courte-duree', 'proprietaire')),
   intention   TEXT NOT NULL DEFAULT 'commerciale'
               CHECK (intention IN ('transactionnelle', 'commerciale', 'informationnelle')),
   priorite    SMALLINT NOT NULL DEFAULT 2 CHECK (priorite BETWEEN 1 AND 3),
@@ -1916,6 +1916,11 @@ CREATE TABLE IF NOT EXISTS public.ai_reponses (
   notes           TEXT,
   created_at      TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+-- Thème « proprietaire » ajouté le 02/01/2027 (bases créées avant).
+ALTER TABLE public.ai_questions DROP CONSTRAINT IF EXISTS ai_questions_theme_check;
+ALTER TABLE public.ai_questions ADD CONSTRAINT ai_questions_theme_check CHECK (theme IN (
+  'location-longue', 'achat', 'sous-location', 'quartiers', 'expatriation', 'agence', 'prix', 'juridique', 'courte-duree', 'proprietaire'));
 
 CREATE INDEX IF NOT EXISTS ai_reponses_question_idx ON public.ai_reponses (question_id, teste_le DESC);
 CREATE INDEX IF NOT EXISTS ai_reponses_assistant_idx ON public.ai_reponses (assistant, teste_le DESC);

@@ -64,3 +64,27 @@ Les noms les plus repris : Avito (7 fois), Mubawab (6), Marrakech Realty (4), Ma
 2. **Annuaires et portails** : créer ou compléter la page agence sur Agenz (cité par Gemini), Mubawab et Avito. Mettre le nom « Live In Marrakech » et le lien du site dans chaque annonce.
 3. **Mentions sur des sites tiers** : blogs d'expatriés et guides (doitinmorocco, Wizaide, groupes d'expatriés), par exemple un guide ou des données de loyers datées à partager.
 4. **Refaire le test chaque mois** avec les mêmes questions, en mode « Non personnalisé » dans ChatGPT, et noter les résultats dans `ai_reponses` pour suivre l'évolution.
+
+## Mise à jour du 2 janvier 2027
+
+### Nouveaux tests (ChatGPT en priorité)
+
+- 13 questions ajoutées (id 38 à 50) : propriétaires qui veulent louer leur villa ou appartement (FR/EN/ES), familles qui s’installent, villas près de l’école américaine (ASM, route de Ouarzazate km 9) et de l’école britannique (BIAM, route de Fès km 12).
+- ChatGPT nous cite pour « location villa route de Fès » (n° 1 des sources, nos annonces listées), les villas près des golfs (3e) et près de la BIAM (4e).
+- Aucune réponse « propriétaire » ne nous citait : le site n’avait pas de page pour eux. Les agences citées sont BARNES, Bastet, Kensington, MRI Immo, Feel Home, Laforain, BAYS et Promo Immo. Plusieurs publient leurs tarifs de gestion (en %), une information que les propriétaires cherchent.
+- En anglais, « best agency for long-term rentals » ne nous cite pas, alors que la même question en français nous classait n° 1.
+
+### Ajouts sur le site
+
+- **Page `/proprietaires`** (FR/EN/ES), pré-rendue : étapes, loyers calculés sur nos annonces, location à l’année ou sous-location, suivi après la signature et 6 questions de FAQ (JSON-LD FAQPage + Service). Elle est liée depuis le menu, l’accueil (nouveau bloc), le pied de page, « À propos », le sitemap et le llms.txt.
+- **Zone route de Fès / route de Ouarzazate** :
+  - la page route de Fès mentionne la BIAM (km 12) ;
+  - la page golfs mentionne Amelkis et Al Maaden côté route de Ouarzazate, où se trouve l’ASM (km 9) ;
+  - nouveaux guides FR et EN « Villa à louer près de l’école américaine ou britannique de Marrakech » ;
+  - réponse dédiée dans le llms.txt.
+- « Pour les agences » est masqué dans la barre du haut entre 1 024 et 1 280 px, pour laisser la place au logo. Le lien reste dans le menu mobile, le pied de page et sur l’accueil.
+- Correction : la version espagnole de « À propos » donnait encore l’ancienne règle de caution.
+
+### À décider par l’agence
+
+- Publier un tarif de gestion locative pour les propriétaires (les concurrents cités le font). Il n’est pas écrit sur le site tant qu’il n’est pas confirmé.
