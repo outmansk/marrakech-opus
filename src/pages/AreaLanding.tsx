@@ -49,7 +49,13 @@ export default function AreaLanding({ page }: { page: AreaPage }) {
     const devise = values[0].devise;
     const same = values.filter((p) => p.devise === devise).map((p) => p.value);
     const [low, high] = [Math.min(...same), Math.max(...same)].map((value) => format(value, devise));
-    return { count: same.length, low, high, single: low === high, text: low === high ? low : `${low} – ${high}` };
+    // Median of our own listings, shown from 3 listings up (AI assistants quote a "typical rent").
+    const sorted = [...same].sort((a, b) => a - b);
+    const middle = Math.floor(sorted.length / 2);
+    const median = sorted.length >= 3
+      ? format(Math.round(sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2), devise)
+      : null;
+    return { count: same.length, low, high, median, single: low === high, text: low === high ? low : `${low} – ${high}` };
   };
   const rents = range(available, "location-longue-duree");
   const prices = range(available.filter((property) => !isMultiPropertySale(property)), "vente");
@@ -78,9 +84,13 @@ export default function AreaLanding({ page }: { page: AreaPage }) {
       prices && tL(`À vendre hors lot : ${prices.text}.`, `Individual properties for sale: ${prices.text}.`, `Inmuebles individuales en venta: ${prices.text}.`),
     ].filter(Boolean).join(" ") : "";
 
-  const facts = [
+  const facts: { label: string; value: string; note?: string }[] = [
     { label: tL("Biens disponibles", "Available properties", "Inmuebles disponibles"), value: isLoading ? "…" : String(available.length) },
-    ...(rents ? [{ label: tL("Loyers", "Rents", "Alquileres"), value: rents.text + perMonth }] : []),
+    ...(rents ? [{
+      label: tL("Loyers", "Rents", "Alquileres"),
+      value: rents.text + perMonth,
+      note: rents.median ? tL(`Loyer médian : ${rents.median}`, `Median rent: ${rents.median}`, `Alquiler mediano: ${rents.median}`) : undefined,
+    }] : []),
     ...(prices ? [{ label: tL("Prix de vente hors lot", "Individual sale prices", "Precios de venta individuales"), value: prices.text }] : []),
     ...(portfolios ? [{ label: tL("Lot immobilier", "Property portfolio", "Lote inmobiliario"), value: portfolios.text }] : []),
   ];
@@ -90,9 +100,9 @@ export default function AreaLanding({ page }: { page: AreaPage }) {
     ...(rents ? [{
       q: tL(`Combien coûte une location ${where} ?`, `How much is a long-term rental ${where}?`, `¿Cuánto cuesta un alquiler ${where}?`),
       a: tL(
-        `Dans notre catalogue, ${rents.single ? `le loyer ${where} est actuellement de ${rents.low}` : `les loyers ${where} vont actuellement de ${rents.low} à ${rents.high}`} par mois (${rents.count} ${rents.count > 1 ? "biens" : "bien"} à louer à l’année). Le bail est d’un an minimum, la caution dépend du bien et des conditions de location, et les frais d’agence sont d’un mois de loyer.`,
-        `In our catalogue, ${rents.single ? `the rent ${where} is currently ${rents.low}` : `rents ${where} currently range from ${rents.low} to ${rents.high}`} a month (${rents.count} ${rents.count > 1 ? "properties" : "property"} for long-term rent). The lease is one year minimum, the deposit varies by property and rental terms, and the agency fee is one month’s rent.`,
-        `En nuestro catálogo, ${rents.single ? `el alquiler ${where} es actualmente de ${rents.low}` : `los alquileres ${where} van actualmente de ${rents.low} a ${rents.high}`} al mes (${rents.count} ${rents.count > 1 ? "inmuebles" : "inmueble"} en alquiler de larga duración). El contrato es de un año mínimo, la fianza depende del inmueble y de las condiciones de alquiler, y los honorarios de agencia son de un mes de alquiler.`,
+        `Dans notre catalogue, ${rents.single ? `le loyer ${where} est actuellement de ${rents.low}` : `les loyers ${where} vont actuellement de ${rents.low} à ${rents.high}`} par mois (${rents.count} ${rents.count > 1 ? "biens" : "bien"} à louer à l’année)${rents.median ? `, avec un loyer médian de ${rents.median}` : ""}. Le bail est d’un an minimum, la caution dépend du bien et des conditions de location, et les frais d’agence sont d’un mois de loyer.`,
+        `In our catalogue, ${rents.single ? `the rent ${where} is currently ${rents.low}` : `rents ${where} currently range from ${rents.low} to ${rents.high}`} a month (${rents.count} ${rents.count > 1 ? "properties" : "property"} for long-term rent)${rents.median ? `, with a median rent of ${rents.median}` : ""}. The lease is one year minimum, the deposit varies by property and rental terms, and the agency fee is one month’s rent.`,
+        `En nuestro catálogo, ${rents.single ? `el alquiler ${where} es actualmente de ${rents.low}` : `los alquileres ${where} van actualmente de ${rents.low} a ${rents.high}`} al mes (${rents.count} ${rents.count > 1 ? "inmuebles" : "inmueble"} en alquiler de larga duración)${rents.median ? `, con un alquiler mediano de ${rents.median}` : ""}. El contrato es de un año mínimo, la fianza depende del inmueble y de las condiciones de alquiler, y los honorarios de agencia son de un mes de alquiler.`,
       ),
     }] : []),
     ...(prices ? [{
@@ -195,6 +205,7 @@ export default function AreaLanding({ page }: { page: AreaPage }) {
                   <div key={fact.label} className="bg-[#f6f1e8] px-5 py-4">
                     <dt className="text-[10px] font-semibold uppercase tracking-[0.17em] text-[#777065]">{fact.label}</dt>
                     <dd className="mt-1.5 font-serif text-[22px] leading-tight">{fact.value}</dd>
+                    {fact.note && <dd className="mt-1 text-xs text-[#777065]">{fact.note}</dd>}
                   </div>
                 ))}
               </dl>

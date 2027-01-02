@@ -362,8 +362,15 @@ const copy: Record<LandingId, LandingCopy> = {
       {
         heading: "What to check before you sign",
         paragraphs: [
-          "The permission to sublet must be written into the lease, with its conditions. In a residence, also read the rules: some forbid holiday lets.",
-          "Renting to tourists is regulated in Morocco and the procedures can change: check with the local authorities or a professional before you start, and declare your income. We can point you in the right direction, but this does not replace advice from a lawyer or an accountant.",
+          "In Morocco, residential leases fall under Law No. 67-12: a tenant may not sublet without the owner’s written consent. The permission must therefore be written into the lease, with its conditions, on a lease with a certified date (legalised signatures). In a residence, also read the rules: some forbid holiday lets.",
+          "Renting to tourists is governed by Law No. 80-14 on tourist establishments and other forms of tourist accommodation, and by its implementing texts, including a 2023 decree. Before you start, check with the local authorities or a professional which authorisation you need, how guests must be registered and how the income is taxed, and declare your income. We can point you in the right direction, but this does not replace advice from a lawyer or an accountant.",
+        ],
+      },
+      {
+        heading: "Working out whether the villa will pay",
+        paragraphs: [
+          "Add up your monthly costs: the rent, water, electricity and internet, cleaning and linen, pool and garden upkeep, the platform’s commission and, if you use one, the concierge service.",
+          "Divide that total by the net price you receive per night: you get the number of nights you must let each month to cover your costs. Compare it with a realistic occupancy, season by season and including quiet months, before you commit.",
         ],
       },
       {
@@ -377,7 +384,9 @@ const copy: Record<LandingId, LandingCopy> = {
     faq: [
       { q: "What is subletting in Marrakech?", a: "It means renting a home by the month with the owner’s permission to rent it out again to travellers, for example on Airbnb. You pay a fixed rent to the owner and run the holiday let yourself." },
       { q: "Does the owner agree?", a: "Yes: this page only lists properties whose owner accepts subletting. Have that permission and its conditions written into the lease." },
-      { q: "Do I need a licence to rent to tourists?", a: "Holiday lets are regulated in Morocco and the rules can change. Check with the local authorities or a professional before you start, and declare the income you receive." },
+      { q: "Is subletting on Airbnb legal in Marrakech?", a: "Yes, if the owner allows it in writing and you follow the rules for holiday lets. Law No. 67-12 forbids a tenant to sublet without the owner’s written consent: without it, the tenant risks having the lease terminated. Every property on this page is offered with the owner’s consent." },
+      { q: "Do I need a licence to rent to tourists?", a: "Holiday lets fall under Law No. 80-14 and its implementing texts, and the rules can change. Before you start, check with the local authorities or a professional about the authorisation, guest registration and tax, and declare the income you receive." },
+      { q: "How do I know if subletting will pay?", a: "Do the maths before you sign: add up the rent and your monthly costs (utilities, cleaning, pool and garden, platform commission), then divide by your net price per night. That gives the number of nights to let each month to cover your costs; compare it with a realistic occupancy, quiet months included." },
       { q: "How much is the rent?", a: "The monthly rent is shown on each listing. The figures at the top of this page are worked out from the properties currently offered for subletting." },
       { q: "Can I view a property remotely?", a: "Yes. We arrange a live video viewing on WhatsApp, then a visit on site if you wish." },
     ],

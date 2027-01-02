@@ -9,7 +9,7 @@ meta_description: "Bail d’un an, caution, meublé ou non, séjour de quelques 
 excerpt: "Bail d’un an ou séjour de quelques semaines ? Budget, flexibilité, démarches, confort : les critères pour choisir le bon type de location à Marrakech."
 image_url: /blog/quartiers-marrakech.webp
 date: 2026-10-24
-updated: 2026-11-04
+updated: 2026-12-29
 published: true
 ---
 
@@ -31,7 +31,7 @@ published: true
 C’est la formule des expatriés, des familles, des retraités et des télétravailleurs qui veulent vivre à Marrakech au quotidien. Les règles que nous appliquons chez Live In Marrakech sont simples :
 
 - **Bail d’un an minimum**, par écrit.
-- **Dépôt de garantie** : deux mois de loyer pour un logement **meublé**, un mois pour un logement **vide**.
+- **Dépôt de garantie** : son montant **dépend du bien** et des conditions de location ; il figure dans l’annonce ou dans le bail. **Frais d’agence** : un mois de loyer.
 - **Documents** : un passeport ou une carte d’identité suffit.
 
 **Avantages :** un loyer mensuel nettement plus doux qu’une succession de séjours courts, un vrai « chez soi », et un **bail qui sert de justificatif de domicile** pour la carte de séjour, la banque ou l’école des enfants. Notre guide [S’installer à Marrakech](/blog/s-installer-a-marrakech-expatries) détaille ces démarches.
@@ -51,7 +51,7 @@ Un séjour de quelques jours à quelques semaines permet de découvrir les quart
 Quelle que soit la durée, le choix entre meublé et vide pèse sur le budget et le confort.
 
 - **Meublé** : vous arrivez avec vos valises. Idéal pour un premier séjour d’un an, ou si vous ne comptez pas rester longtemps.
-- **Vide** : vous aménagez à votre goût, avec un dépôt de garantie plus bas (un mois). Plus adapté à une installation durable.
+- **Vide** : vous aménagez à votre goût. Plus adapté à une installation durable.
 
 Lors des visites, vérifiez la climatisation **et** le chauffage, l’état de la piscine ou du jardin le cas échéant, et l’entretien prévu : à Marrakech, un logement agréable en mai ne l’est pas forcément en août.
 
@@ -76,7 +76,7 @@ Chez Live In Marrakech, la location longue durée se fait par bail écrit d’un
 
 ### Quel dépôt de garantie faut-il verser ?
 
-Le dépôt de garantie est de deux mois de loyer pour un logement meublé et d’un mois pour un logement vide.
+Le montant du dépôt de garantie dépend du bien et des conditions de location : il est indiqué dans l’annonce ou confirmé avant la signature, puis écrit dans le bail. Il est restitué en fin de bail, selon l’état des lieux de sortie.
 
 ### Quels documents faut-il pour louer ?
 

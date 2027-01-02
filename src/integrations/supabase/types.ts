@@ -14,6 +14,104 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_questions: {
+        Row: {
+          actif: boolean
+          created_at: string
+          id: number
+          intention: string
+          langue: string
+          notes: string | null
+          page_cible: string | null
+          priorite: number
+          question: string
+          theme: string
+        }
+        Insert: {
+          actif?: boolean
+          created_at?: string
+          id?: number
+          intention?: string
+          langue: string
+          notes?: string | null
+          page_cible?: string | null
+          priorite?: number
+          question: string
+          theme: string
+        }
+        Update: {
+          actif?: boolean
+          created_at?: string
+          id?: number
+          intention?: string
+          langue?: string
+          notes?: string | null
+          page_cible?: string | null
+          priorite?: number
+          question?: string
+          theme?: string
+        }
+        Relationships: []
+      }
+      ai_reponses: {
+        Row: {
+          assistant: string
+          concurrents: string[]
+          created_at: string
+          id: number
+          mode: string | null
+          modele: string | null
+          notes: string | null
+          position_site: number | null
+          question_id: number
+          recherche_web: boolean | null
+          reponse: string | null
+          site_cite: boolean
+          sources: string[]
+          teste_le: string
+        }
+        Insert: {
+          assistant: string
+          concurrents?: string[]
+          created_at?: string
+          id?: number
+          mode?: string | null
+          modele?: string | null
+          notes?: string | null
+          position_site?: number | null
+          question_id: number
+          recherche_web?: boolean | null
+          reponse?: string | null
+          site_cite?: boolean
+          sources?: string[]
+          teste_le?: string
+        }
+        Update: {
+          assistant?: string
+          concurrents?: string[]
+          created_at?: string
+          id?: number
+          mode?: string | null
+          modele?: string | null
+          notes?: string | null
+          position_site?: number | null
+          question_id?: number
+          recherche_web?: boolean | null
+          reponse?: string | null
+          site_cite?: boolean
+          sources?: string[]
+          teste_le?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ai_reponses_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "ai_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       articles: {
         Row: {
           category: string
@@ -827,7 +925,23 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      ai_visibilite_derniere: {
+        Row: {
+          assistant: string | null
+          concurrents: string[] | null
+          langue: string | null
+          page_cible: string | null
+          position_site: number | null
+          priorite: number | null
+          question: string | null
+          question_id: number | null
+          site_cite: boolean | null
+          sources: string[] | null
+          teste_le: string | null
+          theme: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       contrat_public: {

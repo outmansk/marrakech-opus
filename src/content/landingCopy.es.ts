@@ -362,8 +362,15 @@ const copy: Record<LandingId, LandingCopy> = {
       {
         heading: "Qué comprobar antes de firmar",
         paragraphs: [
-          "El permiso para subarrendar debe figurar por escrito en el contrato, con sus condiciones. En una residencia, lea también el reglamento: algunas prohíben el alquiler turístico.",
-          "El alquiler a turistas está regulado en Marruecos y los trámites pueden cambiar: infórmese ante las autoridades locales o un profesional antes de empezar y declare sus ingresos. Le orientamos, pero esto no sustituye el consejo de un abogado o un asesor fiscal.",
+          "En Marruecos, el alquiler de vivienda se rige por la Ley n.º 67-12: el inquilino no puede subarrendar sin el permiso escrito del propietario. Por eso el permiso debe figurar por escrito en el contrato, con sus condiciones, en un contrato con fecha cierta (firmas legalizadas). En una residencia, lea también el reglamento: algunas prohíben el alquiler turístico.",
+          "El alquiler a turistas se rige por la Ley n.º 80-14 sobre los establecimientos turísticos y otras formas de alojamiento turístico, y por sus textos de aplicación, entre ellos un decreto de 2023. Antes de empezar, compruebe ante las autoridades locales o un profesional qué autorización necesita, cómo declarar a los viajeros y cómo tributan los ingresos, y declare sus ingresos. Le orientamos, pero esto no sustituye el consejo de un abogado o un asesor fiscal.",
+        ],
+      },
+      {
+        heading: "Calcular si la villa será rentable",
+        paragraphs: [
+          "Sume sus costes de cada mes: el alquiler, el agua, la electricidad e Internet, la limpieza y la ropa de cama, el mantenimiento de la piscina y del jardín, la comisión de la plataforma y, si contrata una, la conserjería.",
+          "Divida ese total por el precio neto que cobra por noche: obtiene el número de noches que debe alquilar cada mes para cubrir sus gastos. Compárelo con una ocupación realista, temporada por temporada y contando los meses flojos, antes de comprometerse.",
         ],
       },
       {
@@ -377,7 +384,9 @@ const copy: Record<LandingId, LandingCopy> = {
     faq: [
       { q: "¿Qué es el subarriendo en Marrakech?", a: "Es alquilar un inmueble por meses con el permiso del propietario para volver a alquilarlo a viajeros, por ejemplo en Airbnb. Usted paga un alquiler fijo al propietario y gestiona el alquiler turístico." },
       { q: "¿Está de acuerdo el propietario?", a: "Sí: en esta página solo mostramos inmuebles cuyo propietario acepta el subarriendo. Haga constar ese permiso y sus condiciones en el contrato." },
-      { q: "¿Hace falta una autorización para alquilar a turistas?", a: "El alquiler turístico está regulado en Marruecos y las normas pueden cambiar. Infórmese ante las autoridades locales o un profesional antes de empezar y declare los ingresos que perciba." },
+      { q: "¿Es legal el subarriendo en Airbnb en Marrakech?", a: "Sí, si el propietario lo autoriza por escrito y usted respeta las normas del alquiler turístico. La Ley n.º 67-12 prohíbe al inquilino subarrendar sin el permiso escrito del propietario: sin él, se arriesga a la rescisión del contrato. Todos los inmuebles de esta página se ofrecen con el permiso del propietario." },
+      { q: "¿Hace falta una autorización para alquilar a turistas?", a: "El alquiler turístico se rige por la Ley n.º 80-14 y sus textos de aplicación, y las normas pueden cambiar. Antes de empezar, infórmese ante las autoridades locales o un profesional sobre la autorización, la declaración de los viajeros y la fiscalidad, y declare los ingresos que perciba." },
+      { q: "¿Cómo saber si el subarriendo será rentable?", a: "Haga el cálculo antes de firmar: sume el alquiler y sus gastos del mes (suministros, limpieza, piscina y jardín, comisión de la plataforma) y divídalo por su precio neto por noche. Obtiene el número de noches que debe alquilar cada mes para cubrir sus gastos; compárelo con una ocupación realista, meses flojos incluidos." },
       { q: "¿Cuánto cuesta el alquiler?", a: "El alquiler mensual figura en cada anuncio. Las cifras de la parte superior de esta página se calculan a partir de los inmuebles ofrecidos actualmente en subarriendo." },
       { q: "¿Se puede visitar a distancia?", a: "Sí. Organizamos una visita por vídeo en directo en WhatsApp y después una visita en persona si lo desea." },
     ],

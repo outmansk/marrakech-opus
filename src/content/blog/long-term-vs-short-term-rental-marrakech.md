@@ -9,7 +9,7 @@ meta_description: "One-year lease, deposit, furnished or not, a few weeks' stay:
 excerpt: "A one-year lease or a few weeks' stay? Budget, flexibility, paperwork, comfort: the criteria for choosing the right type of rental in Marrakech."
 image_url: /blog/quartiers-marrakech.webp
 date: 2026-10-24
-updated: 2026-11-04
+updated: 2026-12-29
 published: true
 ---
 
@@ -31,7 +31,7 @@ published: true
 This is the choice of expats, families, retirees and remote workers who want to live in Marrakech day to day. The rules we apply at Live In Marrakech are simple:
 
 - **One-year minimum lease**, in writing.
-- **Security deposit**: two months' rent for a **furnished** home, one month for an **unfurnished** one.
+- **Security deposit**: the amount **varies by property** and rental terms; it is shown in the listing or in the lease. **Agency fee**: one month's rent.
 - **Documents**: a passport or national ID card is enough.
 
 **Advantages:** a much lower monthly cost than a string of short stays, a real home, and a **lease that works as proof of address** for a residence card, a bank or your children's school. Our guide [Moving to Marrakech](/en/blog/moving-to-marrakech-expat-guide) covers these steps.
@@ -51,7 +51,7 @@ A stay of a few days to a few weeks lets you discover the neighbourhoods, check 
 Whatever the duration, furnished versus unfurnished affects both budget and comfort.
 
 - **Furnished:** you arrive with your suitcases. Ideal for a first year, or if you do not plan to stay long.
-- **Unfurnished:** you set it up your way, with a lower deposit (one month). Better suited to a lasting move.
+- **Unfurnished:** you set it up your way. Better suited to a lasting move.
 
 During viewings, check the air conditioning **and** the heating, the state of the pool or garden if there is one, and the planned upkeep: in Marrakech, a home that feels great in May may not in August.
 
@@ -76,7 +76,7 @@ At Live In Marrakech, long-term rentals are on a written lease of one year minim
 
 ### How much is the security deposit?
 
-The deposit is two months' rent for a furnished home and one month for an unfurnished one.
+The deposit varies by property and rental terms: it is shown in the listing or confirmed before signing, then written into the lease. It is returned at the end of the lease, based on the check-out inventory.
 
 ### What documents do I need to rent?
 

@@ -363,8 +363,15 @@ const copy: Record<LandingId, LandingCopy> = {
       {
         heading: "Ce qu’il faut vérifier avant de signer",
         paragraphs: [
-          "L’autorisation de sous-louer doit être écrite noir sur blanc dans le bail, avec ses conditions. Dans une résidence, lisez aussi le règlement : certaines interdisent la location touristique.",
-          "La location aux touristes est encadrée au Maroc et les démarches peuvent évoluer : renseignez-vous auprès des autorités locales ou d’un professionnel avant de lancer l’activité, et déclarez vos revenus. Nous vous orientons, mais ces points ne remplacent pas l’avis d’un juriste ou d’un comptable.",
+          "Au Maroc, le bail d’habitation relève de la loi n° 67-12 : le locataire ne peut pas sous-louer sans l’accord écrit du propriétaire. L’autorisation doit donc figurer noir sur blanc dans le bail, avec ses conditions, sur un bail ayant date certaine (signatures légalisées). Dans une résidence, lisez aussi le règlement : certaines interdisent la location touristique.",
+          "La location aux touristes est encadrée par la loi n° 80-14 sur les établissements touristiques et les autres formes d’hébergement touristique, et par ses textes d’application, dont un décret de 2023. Avant de lancer l’activité, vérifiez auprès des autorités locales ou d’un professionnel l’autorisation à obtenir, la déclaration des voyageurs et la fiscalité, et déclarez vos revenus. Nous vous orientons, mais ces points ne remplacent pas l’avis d’un juriste ou d’un comptable.",
+        ],
+      },
+      {
+        heading: "Calculer si la villa sera rentable",
+        paragraphs: [
+          "Additionnez vos coûts de chaque mois : le loyer, l’eau, l’électricité et Internet, le ménage et le linge, l’entretien de la piscine et du jardin, la commission de la plateforme et, si vous en prenez une, la conciergerie.",
+          "Divisez ce total par le prix net que vous touchez par nuit : vous obtenez le nombre de nuits à louer chaque mois pour couvrir vos frais. Comparez-le à un remplissage réaliste, saison par saison et mois creux compris, avant de vous engager.",
         ],
       },
       {
@@ -378,7 +385,9 @@ const copy: Record<LandingId, LandingCopy> = {
     faq: [
       { q: "Qu’est-ce que la sous-location à Marrakech ?", a: "C’est louer un bien au mois avec l’accord du propriétaire pour le relouer à des voyageurs, par exemple sur Airbnb. Vous payez un loyer fixe au propriétaire et vous gérez la location touristique." },
       { q: "Le propriétaire est-il d’accord ?", a: "Oui : nous ne proposons sur cette page que des biens dont le propriétaire accepte la sous-location. Faites préciser cette autorisation et ses conditions dans le bail." },
-      { q: "Faut-il une autorisation pour louer aux touristes ?", a: "La location touristique est encadrée au Maroc et les règles peuvent évoluer. Renseignez-vous auprès des autorités locales ou d’un professionnel avant de commencer, et déclarez les revenus perçus." },
+      { q: "La sous-location Airbnb est-elle légale à Marrakech ?", a: "Oui, si le propriétaire l’autorise par écrit et si vous respectez les règles de la location touristique. La loi n° 67-12 interdit au locataire de sous-louer sans l’accord écrit du propriétaire : sans cet accord, il s’expose à la résiliation du bail. Tous les biens de cette page sont proposés avec l’accord du propriétaire." },
+      { q: "Faut-il une autorisation pour louer aux touristes ?", a: "La location touristique relève de la loi n° 80-14 et de ses textes d’application, et les règles peuvent évoluer. Avant de commencer, renseignez-vous auprès des autorités locales ou d’un professionnel sur l’autorisation, la déclaration des voyageurs et la fiscalité, et déclarez les revenus perçus." },
+      { q: "Comment savoir si la sous-location sera rentable ?", a: "Faites le calcul avant de signer : additionnez le loyer et vos frais du mois (charges, ménage, piscine et jardin, commission de la plateforme), puis divisez par votre prix net par nuit. Vous obtenez le nombre de nuits à louer chaque mois pour couvrir vos frais ; comparez-le à un remplissage réaliste, mois creux compris." },
       { q: "Combien coûte le loyer ?", a: "Le loyer mensuel est affiché sur chaque annonce. Les chiffres en haut de cette page sont calculés à partir des biens actuellement proposés en sous-location." },
       { q: "Peut-on visiter à distance ?", a: "Oui. Nous organisons une visite vidéo en direct sur WhatsApp, puis une visite sur place si vous le souhaitez." },
     ],

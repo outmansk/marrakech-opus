@@ -9,7 +9,7 @@ meta_description: "Contrato de un año, fianza, amueblado o no, estancia de unas
 excerpt: "¿Contrato de un año o estancia de unas semanas? Presupuesto, flexibilidad, trámites y confort: los criterios para elegir el alquiler adecuado en Marrakech."
 image_url: /blog/quartiers-marrakech.webp
 date: 2026-10-24
-updated: 2026-11-04
+updated: 2026-12-29
 published: true
 ---
 
@@ -31,7 +31,7 @@ published: true
 Es la fórmula de expatriados, familias, jubilados y teletrabajadores que quieren vivir en Marrakech el día a día. Las reglas que aplicamos en Live In Marrakech son sencillas:
 
 - **Contrato de un año como mínimo**, por escrito.
-- **Fianza**: dos meses de alquiler para una vivienda **amueblada**, un mes para una **vacía**.
+- **Fianza**: el importe **depende del inmueble** y de las condiciones de alquiler; figura en el anuncio o en el contrato. **Honorarios de agencia**: un mes de alquiler.
 - **Documentos**: basta un pasaporte o un documento de identidad.
 
 **Ventajas:** un coste mensual bastante más bajo que una sucesión de estancias cortas, un verdadero hogar y un **contrato que sirve de justificante de domicilio** para la tarjeta de residencia, el banco o el colegio de los niños. Nuestra guía [Mudarse a Marrakech](/es/blog/mudarse-a-marrakech-guia-expatriados) detalla estos trámites.
@@ -51,7 +51,7 @@ Una estancia de unos días a unas semanas permite descubrir los barrios, comprob
 Sea cual sea la duración, elegir entre amueblada y vacía afecta al presupuesto y al confort.
 
 - **Amueblada:** llega con sus maletas. Ideal para un primer año o si no piensa quedarse mucho tiempo.
-- **Vacía:** la acondiciona a su gusto, con una fianza más baja (un mes). Más adecuada para una instalación duradera.
+- **Vacía:** la acondiciona a su gusto. Más adecuada para una instalación duradera.
 
 En las visitas, compruebe el aire acondicionado **y** la calefacción, el estado de la piscina o del jardín si los hay, y el mantenimiento previsto: en Marrakech, una vivienda agradable en mayo puede no serlo en agosto.
 
@@ -76,7 +76,7 @@ En Live In Marrakech, el alquiler de larga duración se hace con contrato escrit
 
 ### ¿Cuánto es la fianza?
 
-La fianza es de dos meses de alquiler para una vivienda amueblada y de un mes para una vacía.
+La fianza depende del inmueble y de las condiciones de alquiler: se indica en el anuncio o se confirma antes de la firma y queda escrita en el contrato. Se devuelve al final del contrato, según el estado de salida.
 
 ### ¿Qué documentos hacen falta para alquilar?
 
